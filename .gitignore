@@ -1,0 +1,12 @@
+# environment
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+.DS_Store
+
+# raw Kaggle data (download from the competition; ru_geo_dataset.csv is 1.9 GB)
+data/*.csv
+
+# course and assignment materials (not ours to publish)
+Module4 copy/
+*.pdf
