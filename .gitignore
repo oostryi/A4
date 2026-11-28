@@ -10,3 +10,7 @@ data/*.csv
 # course and assignment materials (not ours to publish)
 Module4 copy/
 *.pdf
+
+# Local A4 experiment artifacts
+experiments/artifacts/
+wandb/

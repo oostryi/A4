@@ -1,0 +1,12 @@
+# Keep the CUDA build of torch already installed on the machine/Colab.
+transformers==4.57.6
+accelerate>=1.10,<2
+datasets>=4,<5
+sentencepiece
+protobuf
+numpy
+pandas
+scikit-learn
+matplotlib
+wandb
+kaggle==2.2.4
