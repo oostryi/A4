@@ -1,0 +1,808 @@
+{
+  "datasets": {
+    "24k": {
+      "rows": 24000,
+      "positive_rows": 6274,
+      "empty_gold_rows": 17726,
+      "positive_fraction": 0.2614166666666667,
+      "entity_mentions": 9203,
+      "unique_normalized_names": 3550,
+      "duplicate_ids": 0,
+      "duplicate_canonical_texts": 33,
+      "median_characters": 99.0,
+      "p90_characters": 183.0,
+      "p99_characters": 259.0099999999984,
+      "max_characters": 652,
+      "by_language": {
+        "ru": {
+          "rows": 10657,
+          "positive_rows": 3197,
+          "entities": 4710
+        },
+        "ua": {
+          "rows": 13343,
+          "positive_rows": 3077,
+          "entities": 4493
+        }
+      },
+      "top_names": [
+        [
+          "сша",
+          384
+        ],
+        [
+          "россии",
+          384
+        ],
+        [
+          "україни",
+          316
+        ],
+        [
+          "україні",
+          238
+        ],
+        [
+          "рф",
+          182
+        ],
+        [
+          "украины",
+          115
+        ],
+        [
+          "росії",
+          93
+        ],
+        [
+          "україна",
+          89
+        ],
+        [
+          "москвы",
+          77
+        ],
+        [
+          "москве",
+          76
+        ],
+        [
+          "києві",
+          63
+        ],
+        [
+          "україну",
+          55
+        ],
+        [
+          "києва",
+          52
+        ],
+        [
+          "россия",
+          46
+        ],
+        [
+          "росія",
+          44
+        ]
+      ],
+      "train_sha256": "2b1489499e7553a3d5ba62c9708fd508fc10a5c0b6d028ac3bb8c720377f09a8",
+      "sample_rows": 24000,
+      "tokenization": {
+        "compatible": 9180,
+        "incompatible": 23,
+        "windows": 24001,
+        "label_-100": 80536,
+        "label_0": 709634,
+        "label_1": 9180,
+        "label_2": 12524,
+        "loc_token_fraction": 0.0296771123611791,
+        "incompatible_fraction": 0.0024991850483537977
+      },
+      "sample_oracle_f1": 0.9987348038946037,
+      "sample_oracle_exact_span_f1": 0.9987488440406898,
+      "validation_text_overlap": {
+        "development": 0,
+        "calibration": 0
+      },
+      "gold_name_coverage": {
+        "development": {
+          "seen": 1193,
+          "total": 2470,
+          "fraction": 0.482995951417004
+        },
+        "calibration": {
+          "seen": 396,
+          "total": 835,
+          "fraction": 0.474251497005988
+        }
+      },
+      "validation_shared_hashes_match": {
+        "development": true,
+        "calibration": true
+      }
+    },
+    "100k_ua93_ru07": {
+      "rows": 100000,
+      "positive_rows": 23602,
+      "empty_gold_rows": 76398,
+      "positive_fraction": 0.23602,
+      "entity_mentions": 34728,
+      "unique_normalized_names": 8912,
+      "duplicate_ids": 0,
+      "duplicate_canonical_texts": 35,
+      "median_characters": 92.0,
+      "p90_characters": 172.0,
+      "p99_characters": 240.0,
+      "max_characters": 564,
+      "by_language": {
+        "ru": {
+          "rows": 7000,
+          "positive_rows": 2102,
+          "entities": 3091
+        },
+        "ua": {
+          "rows": 93000,
+          "positive_rows": 21500,
+          "entities": 31637
+        }
+      },
+      "top_names": [
+        [
+          "україни",
+          2275
+        ],
+        [
+          "україні",
+          1555
+        ],
+        [
+          "сша",
+          995
+        ],
+        [
+          "росії",
+          718
+        ],
+        [
+          "україна",
+          701
+        ],
+        [
+          "києві",
+          508
+        ],
+        [
+          "рф",
+          431
+        ],
+        [
+          "україну",
+          384
+        ],
+        [
+          "києва",
+          360
+        ],
+        [
+          "криму",
+          334
+        ],
+        [
+          "росія",
+          296
+        ],
+        [
+          "донбасі",
+          296
+        ],
+        [
+          "россии",
+          254
+        ],
+        [
+          "польщі",
+          239
+        ],
+        [
+          "київ",
+          224
+        ]
+      ],
+      "train_sha256": "7b1a178fe98ec6c8abee95e541df98cc3f5476ac78f8dc732cfdfa8ab3da3d0f",
+      "sample_rows": 6000,
+      "tokenization": {
+        "compatible": 2080,
+        "incompatible": 10,
+        "windows": 6000,
+        "label_-100": 14965,
+        "label_0": 130896,
+        "label_1": 2080,
+        "label_2": 1676,
+        "loc_token_fraction": 0.02789412708314767,
+        "incompatible_fraction": 0.004784688995215311
+      },
+      "sample_oracle_f1": 0.9975786924939467,
+      "sample_oracle_exact_span_f1": 0.9971223021582734,
+      "validation_text_overlap": {
+        "development": 0,
+        "calibration": 0
+      },
+      "gold_name_coverage": {
+        "development": {
+          "seen": 1492,
+          "total": 2470,
+          "fraction": 0.6040485829959514
+        },
+        "calibration": {
+          "seen": 492,
+          "total": 835,
+          "fraction": 0.5892215568862276
+        }
+      },
+      "validation_shared_hashes_match": {
+        "development": true,
+        "calibration": true
+      }
+    },
+    "100k_ua90loc10empty": {
+      "rows": 100000,
+      "positive_rows": 90000,
+      "empty_gold_rows": 10000,
+      "positive_fraction": 0.9,
+      "entity_mentions": 132625,
+      "unique_normalized_names": 21733,
+      "duplicate_ids": 0,
+      "duplicate_canonical_texts": 53,
+      "median_characters": 107.0,
+      "p90_characters": 190.0,
+      "p99_characters": 245.0,
+      "max_characters": 255,
+      "by_language": {
+        "ua": {
+          "rows": 100000,
+          "positive_rows": 90000,
+          "entities": 132625
+        }
+      },
+      "top_names": [
+        [
+          "україни",
+          9409
+        ],
+        [
+          "україні",
+          6499
+        ],
+        [
+          "сша",
+          3350
+        ],
+        [
+          "росії",
+          2962
+        ],
+        [
+          "україна",
+          2948
+        ],
+        [
+          "києві",
+          2182
+        ],
+        [
+          "україну",
+          1582
+        ],
+        [
+          "києва",
+          1465
+        ],
+        [
+          "криму",
+          1411
+        ],
+        [
+          "рф",
+          1303
+        ],
+        [
+          "росія",
+          1213
+        ],
+        [
+          "донбасі",
+          1189
+        ],
+        [
+          "польщі",
+          1002
+        ],
+        [
+          "київ",
+          912
+        ],
+        [
+          "львові",
+          896
+        ]
+      ],
+      "train_sha256": "f9fd710e970838353edf0d3626a4c6adcf807516e3e94851768b2392f378ccf4",
+      "sample_rows": 6000,
+      "tokenization": {
+        "compatible": 7929,
+        "incompatible": 33,
+        "windows": 6000,
+        "label_-100": 14623,
+        "label_0": 129246,
+        "label_1": 7929,
+        "label_2": 5552,
+        "loc_token_fraction": 0.094453046725567,
+        "incompatible_fraction": 0.004144687264506406
+      },
+      "sample_oracle_f1": 0.9979067554709801,
+      "sample_oracle_exact_span_f1": 0.9972940658234221,
+      "validation_text_overlap": {
+        "development": 0,
+        "calibration": 0
+      },
+      "gold_name_coverage": {
+        "development": {
+          "seen": 1665,
+          "total": 2470,
+          "fraction": 0.6740890688259109
+        },
+        "calibration": {
+          "seen": 559,
+          "total": 835,
+          "fraction": 0.6694610778443114
+        }
+      },
+      "validation_shared_hashes_match": {
+        "development": true,
+        "calibration": true
+      }
+    }
+  },
+  "validation": {
+    "development": {
+      "rows": 1536,
+      "tokenization": {
+        "compatible": 2717,
+        "incompatible": 22,
+        "windows": 1642,
+        "label_-100": 15042,
+        "label_0": 126811,
+        "label_1": 2717,
+        "label_2": 4090,
+        "loc_token_fraction": 0.05094373512550704,
+        "incompatible_fraction": 0.008032128514056224
+      },
+      "oracle_f1": 0.9957308396015451,
+      "oracle_exact_span_f1": 0.9945014662756598
+    },
+    "calibration": {
+      "rows": 513,
+      "tokenization": {
+        "compatible": 897,
+        "incompatible": 7,
+        "windows": 544,
+        "label_-100": 4684,
+        "label_0": 40801,
+        "label_1": 897,
+        "label_2": 1358,
+        "loc_token_fraction": 0.052373652917131176,
+        "incompatible_fraction": 0.007743362831858407
+      },
+      "oracle_f1": 0.9963942307692307,
+      "oracle_exact_span_f1": 0.9950027762354248
+    }
+  },
+  "pairwise": {
+    "24k__100k_ua93_ru07": {
+      "common_ids": 20343,
+      "common_canonical_texts": 20328,
+      "common_normalized_names": 3073
+    },
+    "24k__100k_ua90loc10empty": {
+      "common_ids": 1354,
+      "common_canonical_texts": 1358,
+      "common_normalized_names": 1654
+    },
+    "100k_ua93_ru07__100k_ua90loc10empty": {
+      "common_ids": 9370,
+      "common_canonical_texts": 9390,
+      "common_normalized_names": 5551
+    }
+  },
+  "audit_evaluated": false,
+  "successful_run": {
+    "config": {
+      "action": "train",
+      "project": "D:\\A_4\\A4",
+      "raw_data": "D:/A3/A3/data",
+      "output": "experiments\\artifacts\\encoder_round3",
+      "cache": null,
+      "model": "D:\\ai_lab_2\\DL-assignment-2-cnn\\tmp\\a4_hf\\models--Goader--modern-liberta-large\\snapshots\\06f229dccb0a7d9e3d47256fb3818425abca44da",
+      "name": "modern_liberta_adamw_linear_24k",
+      "rows": 100000,
+      "seed": 42,
+      "epochs": 3.0,
+      "batch_size": 1,
+      "accumulation": 16,
+      "lr": 2e-05,
+      "weight_decay": 0.01,
+      "optimizer": "adamw_torch",
+      "scheduler": "linear",
+      "max_length": 256,
+      "stride": 64,
+      "cpu": false
+    },
+    "fixed_decoder_evaluations": [
+      {
+        "eval_loss": 0.02987220697104931,
+        "eval_f1": 0.7546082949308756,
+        "eval_precision": 0.7176771365960555,
+        "eval_recall": 0.7955465587044535,
+        "eval_exact_span_f1": 0.7478051299707351,
+        "eval_macro_f1": 0.8648976377034437,
+        "eval_runtime": 48.8283,
+        "eval_samples_per_second": 33.628,
+        "eval_steps_per_second": 33.628,
+        "epoch": 1.0,
+        "step": 1501
+      },
+      {
+        "eval_loss": 0.024608902633190155,
+        "eval_f1": 0.8401486988847584,
+        "eval_precision": 0.8129496402877698,
+        "eval_recall": 0.8692307692307693,
+        "eval_exact_span_f1": 0.826530612244898,
+        "eval_macro_f1": 0.9027908372367298,
+        "eval_runtime": 59.2431,
+        "eval_samples_per_second": 27.716,
+        "eval_steps_per_second": 27.716,
+        "epoch": 2.0,
+        "step": 3002
+      },
+      {
+        "eval_loss": 0.030340062454342842,
+        "eval_f1": 0.8337282780410743,
+        "eval_precision": 0.8138010794140323,
+        "eval_recall": 0.8546558704453441,
+        "eval_exact_span_f1": 0.8217522658610272,
+        "eval_macro_f1": 0.900952695560815,
+        "eval_runtime": 52.5107,
+        "eval_samples_per_second": 31.27,
+        "eval_steps_per_second": 31.27,
+        "epoch": 3.0,
+        "step": 4503
+      }
+    ],
+    "selected_result": {
+      "name": "modern_liberta_adamw_linear_24k",
+      "model": "D:\\ai_lab_2\\DL-assignment-2-cnn\\tmp\\a4_hf\\models--Goader--modern-liberta-large\\snapshots\\06f229dccb0a7d9e3d47256fb3818425abca44da",
+      "config": {
+        "action": "train",
+        "project": "D:\\A_4\\A4",
+        "raw_data": "D:/A3/A3/data",
+        "output": "experiments\\artifacts\\encoder_round3",
+        "cache": null,
+        "model": "D:\\ai_lab_2\\DL-assignment-2-cnn\\tmp\\a4_hf\\models--Goader--modern-liberta-large\\snapshots\\06f229dccb0a7d9e3d47256fb3818425abca44da",
+        "name": "modern_liberta_adamw_linear_24k",
+        "rows": 100000,
+        "seed": 42,
+        "epochs": 3.0,
+        "batch_size": 1,
+        "accumulation": 16,
+        "lr": 2e-05,
+        "weight_decay": 0.01,
+        "optimizer": "adamw_torch",
+        "scheduler": "linear",
+        "max_length": 256,
+        "stride": 64,
+        "cpu": false
+      },
+      "decoder": {
+        "threshold": 0.8,
+        "algorithm": "merge_adjacent"
+      },
+      "metrics": {
+        "development": {
+          "tp": 2065,
+          "fp": 279,
+          "fn": 405,
+          "precision": 0.8809726962457338,
+          "recall": 0.8360323886639676,
+          "f1": 0.857914416285833,
+          "exact_span_f1": 0.8485527544351074,
+          "macro_f1": 0.9213685656033691,
+          "exact_set_accuracy": 0.80859375,
+          "empty_text_fp_rate": 0.01884057971014493,
+          "rows": 1536,
+          "threshold": 0.8,
+          "algorithm": "merge_adjacent",
+          "novelty": {
+            "seen": {
+              "tp": 1080,
+              "fp": 60,
+              "fn": 113,
+              "precision": 0.9473684210526315,
+              "recall": 0.9052808046940486,
+              "f1": 0.9258465495070725
+            },
+            "unseen": {
+              "tp": 985,
+              "fp": 219,
+              "fn": 292,
+              "precision": 0.8181063122923588,
+              "recall": 0.7713390759592795,
+              "f1": 0.7940346634421604
+            }
+          }
+        },
+        "calibration": {
+          "tp": 694,
+          "fp": 94,
+          "fn": 141,
+          "precision": 0.8807106598984772,
+          "recall": 0.8311377245508982,
+          "f1": 0.8552064078866297,
+          "exact_span_f1": 0.8504832291074474,
+          "macro_f1": 0.914661547036667,
+          "exact_set_accuracy": 0.7953216374269005,
+          "empty_text_fp_rate": 0.03896103896103896,
+          "rows": 513,
+          "threshold": 0.8,
+          "algorithm": "merge_adjacent",
+          "novelty": {
+            "seen": {
+              "tp": 364,
+              "fp": 33,
+              "fn": 32,
+              "precision": 0.9168765743073047,
+              "recall": 0.9191919191919192,
+              "f1": 0.9180327868852459
+            },
+            "unseen": {
+              "tp": 330,
+              "fp": 61,
+              "fn": 109,
+              "precision": 0.8439897698209718,
+              "recall": 0.7517084282460137,
+              "f1": 0.7951807228915663
+            }
+          }
+        },
+        "train_monitor": {
+          "tp": 102,
+          "fp": 4,
+          "fn": 8,
+          "precision": 0.9622641509433962,
+          "recall": 0.9272727272727272,
+          "f1": 0.9444444444444444,
+          "exact_span_f1": 0.9308755760368663,
+          "macro_f1": 0.9731770833333333,
+          "exact_set_accuracy": 0.96484375,
+          "empty_text_fp_rate": 0.005405405405405406,
+          "rows": 256,
+          "threshold": 0.8,
+          "algorithm": "merge_adjacent"
+        }
+      },
+      "train_rows": 24000,
+      "seconds": 11270.718999999997,
+      "best_checkpoint": "experiments\\artifacts\\encoder_round3\\runs\\modern_liberta_adamw_linear_24k\\checkpoints\\checkpoint-3002",
+      "best_metric": 0.8401486988847584,
+      "public_lb": 0.64253,
+      "status": "trained; local development and calibration evaluated; audit unopened",
+      "train_development_gap": 0.08653002815861144,
+      "kaggle_submission_ref": 59020525
+    },
+    "provenance": {
+      "prepared": "456ab0f992234570345c41d2fd6223bafe64aa9398009e46cee1a11d09bbc568",
+      "train_ids": "4f6dd36fba9696e2e2395865b23bb12e392bfd41190d59710c0fd993ec4413ec",
+      "model": "D:\\ai_lab_2\\DL-assignment-2-cnn\\tmp\\a4_hf\\models--Goader--modern-liberta-large\\snapshots\\06f229dccb0a7d9e3d47256fb3818425abca44da",
+      "resolved_revision": "06f229dccb0a7d9e3d47256fb3818425abca44da",
+      "torch": "2.11.0+cu130",
+      "gpu": "NVIDIA GeForce RTX 5070 Ti Laptop GPU",
+      "sources": {
+        "all_models_queue.py": "9fb0a9732923f3cbf7538aad22c449e0205da58b0b31236e5edf2745360cffd6",
+        "analysis.py": "d5fb44a883192f5d6b0d2881ca1e4d00a744a54e2b40a9590dad228a084ab1bf",
+        "analyze_correlation.py": "caecd0aa9a8d35210293ff047b926984a97260240ba38858f06229f4c7aa7067",
+        "av_selected.py": "89fedf0db1d645630698e0c550a4aa2515cda2742d9ab1d29b88ee7cb63e7d1c",
+        "candidate_fetch.py": "1b2eef38015bf7684deadc169a0c0c72918117b64c0a9e0ce9e308914ff403b5",
+        "candidate_probe.py": "147d9cde880343205856d3b687a53678d98953a782d9800b5087754fbd76ef8e",
+        "candidate_suite.py": "03dafa82ab0c2bda2feba06bcc56ab52fc3cfe510bb7736107581d051f72fc63",
+        "check_backward.py": "dbc18f424fb0579250249449d82d54e51c83dfe503a93d579a78fc77881ec579",
+        "data.py": "a646e3762dca6034f75c2e19b69083b54b82804eb59d4c0630d6ccdd9673b6cd",
+        "data_variants.py": "37aea2e610b3c96f3ad586269a54f64c2bcb3fb5d3e2927466dd94586aaa4140",
+        "encoder_round3_queue.py": "7ac192f9f572a0877f4399a4a9a277e45b53f7f6d41bc77f37d0212e0d08a982",
+        "evaluation.py": "53f00475f9109d95c0df3676cb2ea5d5ec417ab6f230e1e2835e55bfa942fa74",
+        "followup.py": "e05e14a4d4b013a4b9ac98d2690b70edc29cfc4e6604972c686a04891e9a6309",
+        "gliner_training.py": "26adb866426d4e77f6148a127c7e15022369d53ef0ce748703f11a2fb9a4416c",
+        "gpu_lease.py": "5b5c8f7a3ba0f9b4abaf3d05294b09c20b00b9bef8be788d865e0a638c3838e0",
+        "kaggle_submit.py": "4a096ae7a8b648ff4109e73c5684c873e29e2b8401d0cba524302c1841e7173e",
+        "liberta_offsets.py": "10a58a1d8b81fe9388734cbb9e53ebcbd9b9097bb2276b97ac553c20b95d6fdf",
+        "new_encoders_queue.py": "9c6404541c1d99422959e1bd7b57e2d2fbdc94b379c45800a69a8d2634aadb55",
+        "review_training.py": "b7426f2cae1f1da6d33d9b2599cc9d2e4316d77a09d8996f00880fe1e5ec2541",
+        "run.py": "f3789fbb5e835411a755c3e61a3adf7b5d9a4f4f804e59396335c5f218df65e7",
+        "smoke.py": "5bae7247e2937d6ba472266cfe63f04f104d8279fceaf0208c2879f5b484f7b7",
+        "status.py": "5a5fca7012020f3883606d88f6dd1ba408af59ba20a4c1ac17706f7763481d59",
+        "suite.py": "406f71dfd04d96e67c24d8c2a236643f271a39c0a29b6c9fdf7a03493217463d",
+        "test_data_variants.py": "29a2162e3c5c0ef27596350eeb0371087c4c0fcd7db4a5e353f60169dd00e32d",
+        "test_pipeline.py": "f54db0041849b578a43001a7d7a09f8553d7c78b1d340fbb8019962f3540c626",
+        "tokenizer_factory.py": "60ebb2b5f508204fd93a7d10148d48b111cd7cac3eb9ca94eb567c0669416371",
+        "__init__.py": "d4476d1d89ea82d5e496b38c771051384b93c48e0eff044291143e60d656d0b6"
+      }
+    }
+  },
+  "older_100k_downloaded_history": [
+    {
+      "eval_loss": 0.03587888926267624,
+      "eval_f1": 0.00797373358348968,
+      "eval_precision": 0.00947603121516165,
+      "eval_recall": 0.006882591093117409,
+      "eval_exact_span_f1": 0.003499562554680665,
+      "eval_macro_f1": 0.2669002294002294,
+      "eval_runtime": 58.9289,
+      "eval_samples_per_second": 27.864,
+      "eval_steps_per_second": 6.975,
+      "epoch": 0.16,
+      "step": 1000
+    },
+    {
+      "eval_loss": 0.02356322668492794,
+      "eval_f1": 0.011386138613861386,
+      "eval_precision": 0.01464968152866242,
+      "eval_recall": 0.00931174089068826,
+      "eval_exact_span_f1": 0.0082930200414651,
+      "eval_macro_f1": 0.2865767165263465,
+      "eval_runtime": 59.1199,
+      "eval_samples_per_second": 27.774,
+      "eval_steps_per_second": 6.952,
+      "epoch": 0.32,
+      "step": 2000
+    },
+    {
+      "eval_loss": 0.024767721071839333,
+      "eval_f1": 0.006819288845591817,
+      "eval_precision": 0.008557457212713936,
+      "eval_recall": 0.005668016194331984,
+      "eval_exact_span_f1": 0.00408905043162199,
+      "eval_macro_f1": 0.26610604745370375,
+      "eval_runtime": 59.8979,
+      "eval_samples_per_second": 27.413,
+      "eval_steps_per_second": 6.862,
+      "epoch": 0.48,
+      "step": 3000
+    },
+    {
+      "eval_loss": 0.022974662482738495,
+      "eval_f1": 0.005821004123211254,
+      "eval_precision": 0.007259528130671506,
+      "eval_recall": 0.004858299595141701,
+      "eval_exact_span_f1": 0.0040770101925254815,
+      "eval_macro_f1": 0.28811440295815294,
+      "eval_runtime": 58.8904,
+      "eval_samples_per_second": 27.882,
+      "eval_steps_per_second": 6.979,
+      "epoch": 0.64,
+      "step": 4000
+    },
+    {
+      "eval_loss": 0.02200472541153431,
+      "eval_f1": 0.012288031457360531,
+      "eval_precision": 0.015634771732332707,
+      "eval_recall": 0.010121457489878543,
+      "eval_exact_span_f1": 0.009155413138017853,
+      "eval_macro_f1": 0.2890104349031279,
+      "eval_runtime": 60.2909,
+      "eval_samples_per_second": 27.235,
+      "eval_steps_per_second": 6.817,
+      "epoch": 0.8,
+      "step": 5000
+    },
+    {
+      "eval_loss": 0.018454762175679207,
+      "eval_f1": 0.008409596834034134,
+      "eval_precision": 0.01080737444373808,
+      "eval_recall": 0.006882591093117409,
+      "eval_exact_span_f1": 0.004615739672282483,
+      "eval_macro_f1": 0.27639168302081907,
+      "eval_runtime": 58.8645,
+      "eval_samples_per_second": 27.895,
+      "eval_steps_per_second": 6.982,
+      "epoch": 0.96,
+      "step": 6000
+    },
+    {
+      "eval_loss": 0.018077492713928223,
+      "eval_f1": 0.009569377990430622,
+      "eval_precision": 0.012658227848101266,
+      "eval_recall": 0.007692307692307693,
+      "eval_exact_span_f1": 0.007964394471773249,
+      "eval_macro_f1": 0.29584319760101013,
+      "eval_runtime": 59.6293,
+      "eval_samples_per_second": 27.537,
+      "eval_steps_per_second": 6.893,
+      "epoch": 1.0,
+      "step": 6250
+    },
+    {
+      "eval_loss": 0.022390631958842278,
+      "eval_f1": 0.010248901903367497,
+      "eval_precision": 0.012899262899262898,
+      "eval_recall": 0.008502024291497975,
+      "eval_exact_span_f1": 0.007287633796401731,
+      "eval_macro_f1": 0.2822336595228369,
+      "eval_runtime": 59.7218,
+      "eval_samples_per_second": 27.494,
+      "eval_steps_per_second": 6.882,
+      "epoch": 1.12,
+      "step": 7000
+    },
+    {
+      "eval_loss": 0.019581742584705353,
+      "eval_f1": 0.009054325955734407,
+      "eval_precision": 0.01195219123505976,
+      "eval_recall": 0.0072874493927125505,
+      "eval_exact_span_f1": 0.006091846298031865,
+      "eval_macro_f1": 0.28637177964865196,
+      "eval_runtime": 59.6576,
+      "eval_samples_per_second": 27.524,
+      "eval_steps_per_second": 6.889,
+      "epoch": 1.28,
+      "step": 8000
+    },
+    {
+      "eval_loss": 0.0195072740316391,
+      "eval_f1": 0.008948545861297539,
+      "eval_precision": 0.01159047005795235,
+      "eval_recall": 0.0072874493927125505,
+      "eval_exact_span_f1": 0.006482982171799027,
+      "eval_macro_f1": 0.2755596797588985,
+      "eval_runtime": 58.9881,
+      "eval_samples_per_second": 27.836,
+      "eval_steps_per_second": 6.968,
+      "epoch": 1.44,
+      "step": 9000
+    },
+    {
+      "eval_loss": 0.018393876031041145,
+      "eval_f1": 0.006832601268911664,
+      "eval_precision": 0.0085995085995086,
+      "eval_recall": 0.005668016194331984,
+      "eval_exact_span_f1": 0.005465725347301298,
+      "eval_macro_f1": 0.2740598689759995,
+      "eval_runtime": 59.0632,
+      "eval_samples_per_second": 27.801,
+      "eval_steps_per_second": 6.959,
+      "epoch": 1.6,
+      "step": 10000
+    }
+  ],
+  "source_code_hash_comparison": {
+    "data.py": {
+      "training_sha256": "a646e3762dca6034f75c2e19b69083b54b82804eb59d4c0630d6ccdd9673b6cd",
+      "current_sha256": "a646e3762dca6034f75c2e19b69083b54b82804eb59d4c0630d6ccdd9673b6cd"
+    },
+    "evaluation.py": {
+      "training_sha256": "53f00475f9109d95c0df3676cb2ea5d5ec417ab6f230e1e2835e55bfa942fa74",
+      "current_sha256": "53f00475f9109d95c0df3676cb2ea5d5ec417ab6f230e1e2835e55bfa942fa74"
+    },
+    "run.py": {
+      "training_sha256": "f3789fbb5e835411a755c3e61a3adf7b5d9a4f4f804e59396335c5f218df65e7",
+      "current_sha256": "bc27960e933461e3e222448cc779df026c995d3088340a3ce312fbbe598c564d"
+    },
+    "liberta_offsets.py": {
+      "training_sha256": "10a58a1d8b81fe9388734cbb9e53ebcbd9b9097bb2276b97ac553c20b95d6fdf",
+      "current_sha256": "10a58a1d8b81fe9388734cbb9e53ebcbd9b9097bb2276b97ac553c20b95d6fdf"
+    },
+    "tokenizer_factory.py": {
+      "training_sha256": "60ebb2b5f508204fd93a7d10148d48b111cd7cac3eb9ca94eb567c0669416371",
+      "current_sha256": "30a439ec3399c33a15965e2a72e082e536a9924e838ddee41d09b3ae84713524"
+    }
+  }
+}

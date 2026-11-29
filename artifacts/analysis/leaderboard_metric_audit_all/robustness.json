@@ -1,0 +1,162 @@
+{
+  "signed_nested_family_selection": {
+    "spearman": -0.0879120879120879,
+    "pair_accuracy": 0.44871794871794873,
+    "mae": 0.023925016326122487,
+    "choices": [
+      {
+        "held_out_family": "gliner_multi",
+        "metric": "development.slice_ua.recall",
+        "direction": "lower",
+        "training_rho": -0.9230769230769231
+      },
+      {
+        "held_out_family": "gliner_xlarge",
+        "metric": "development.slice_ua.recall",
+        "direction": "lower",
+        "training_rho": -0.6643356643356644
+      },
+      {
+        "held_out_family": "liberta_v2",
+        "metric": "calibration.slice_ua.recall",
+        "direction": "lower",
+        "training_rho": -0.7289312761251283
+      },
+      {
+        "held_out_family": "mmbert",
+        "metric": "development.slice_ua.recall",
+        "direction": "lower",
+        "training_rho": -0.7132867132867133
+      },
+      {
+        "held_out_family": "modern_liberta",
+        "metric": "calibration.slice_ru.recall",
+        "direction": "higher",
+        "training_rho": 0.7157400462089769
+      },
+      {
+        "held_out_family": "xlmr_base",
+        "metric": "development.fixed_shared_seen.recall",
+        "direction": "lower",
+        "training_rho": -0.523809523809524
+      },
+      {
+        "held_out_family": "xlmr_large",
+        "metric": "development.slice_ua.recall",
+        "direction": "lower",
+        "training_rho": -0.6713286713286714
+      }
+    ],
+    "predictions": [
+      {
+        "model": "xlmr_adamw_linear",
+        "actual": 0.62008,
+        "predicted": 0.6187046478458187
+      },
+      {
+        "model": "xlmr_adamw_cosine",
+        "actual": 0.6279,
+        "predicted": 0.62995470383686
+      },
+      {
+        "model": "xlmr_ua_only",
+        "actual": 0.59216,
+        "predicted": 0.6192967560558735
+      },
+      {
+        "model": "xlmr_ua93_ru07",
+        "actual": 0.57784,
+        "predicted": 0.6062703754346678
+      },
+      {
+        "model": "mmbert_base_24k",
+        "actual": 0.60322,
+        "predicted": 0.6143714230233842
+      },
+      {
+        "model": "xlmr_paired_baseline",
+        "actual": 0.60148,
+        "predicted": 0.6157441067955447
+      },
+      {
+        "model": "liberta_v2_adamw_linear_24k",
+        "actual": 0.61828,
+        "predicted": 0.6130471905788752
+      },
+      {
+        "model": "modern_liberta_adamw_linear_24k",
+        "actual": 0.64253,
+        "predicted": 0.6012512980769226
+      },
+      {
+        "model": "xlmr_large_adamw_cosine_24k",
+        "actual": 0.6354,
+        "predicted": 0.6159629997841882
+      },
+      {
+        "model": "modern_liberta_50k_expanded_local",
+        "actual": 0.62709,
+        "predicted": 0.6058074358974354
+      },
+      {
+        "model": "liberta_v2_adamw_linear_50k",
+        "actual": 0.60843,
+        "predicted": 0.614260979291371
+      },
+      {
+        "model": "gliner_xlarge_lora_24k",
+        "actual": 0.64962,
+        "predicted": 0.6185526707255127
+      },
+      {
+        "model": "gliner_multi_lora_24k",
+        "actual": 0.60237,
+        "predicted": 0.7048531107106438
+      }
+    ]
+  },
+  "chronological_signed_selection": {
+    "selected_using_first9": "calibration.slice_ua.recall",
+    "direction": -1,
+    "first9_rho": -0.9456149718939671,
+    "latest_since_first9_rho": -0.39999999999999997,
+    "latest_since_first9_pair_accuracy": 0.3333333333333333
+  },
+  "empirical_inverse_indicator": {
+    "metric": "1 - Ukrainian development recall",
+    "formula": "FN_ua / (TP_ua + FN_ua)",
+    "spearman": 0.6868131868131868,
+    "pair_accuracy": 0.8076923076923077,
+    "correct_pairs": 63,
+    "total_pairs": 78,
+    "family_bootstrap_95_interval": [
+      -0.5652173913043479,
+      0.9899804609218437
+    ],
+    "family_holdout_rhos": {
+      "gliner_multi": 0.9230769230769231,
+      "gliner_xlarge": 0.6643356643356644,
+      "liberta_v2": 0.7272727272727273,
+      "mmbert": 0.7132867132867133,
+      "modern_liberta": 0.6454545454545455,
+      "xlmr_base": 0.2142857142857143,
+      "xlmr_large": 0.6713286713286714
+    },
+    "within_family": {
+      "liberta_v2": {
+        "n": 2,
+        "rho": -0.9999999999999999
+      },
+      "modern_liberta": {
+        "n": 2,
+        "rho": 0.9999999999999999
+      },
+      "xlmr_base": {
+        "n": 5,
+        "rho": 0.9999999999999999
+      }
+    },
+    "invalid_control": "All-empty prediction has UA recall=0 and Public F1=0, so maximizing 1-recall is not a valid objective.",
+    "warning": "Sign and candidate were selected after observing Public scores; positive retrospective association is not a prospective guarantee."
+  }
+}

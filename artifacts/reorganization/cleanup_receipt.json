@@ -1,0 +1,2017 @@
+{
+  "completed_utc": "2026-11-29T15:28:48.153622+00:00",
+  "deleted_files": 399,
+  "deleted_bytes": 7686517465,
+  "deleted_gib": 7.158627235330641,
+  "protected_directory_unchanged": true,
+  "active_code": [
+    "models/a4_pipeline.py",
+    "models/a4_experiments.py"
+  ],
+  "documentation": "README.md",
+  "prediction_archive": "D:\\A_4\\A4\\predictions\\ensemble_predictions.zip",
+  "archive_crc_verified": true,
+  "deletions": [
+    {
+      "path": "experiments\\after_liberta_50k.py",
+      "bytes": 4327,
+      "reason": "source preserved in readable models bundle; regression checks required"
+    },
+    {
+      "path": "experiments\\all_models_queue.py",
+      "bytes": 3569,
+      "reason": "source preserved in readable models bundle; regression checks required"
+    },
+    {
+      "path": "experiments\\analysis.py",
+      "bytes": 1554,
+      "reason": "source preserved in readable models bundle; regression checks required"
+    },
+    {
+      "path": "experiments\\analyze_correlation.py",
+      "bytes": 4250,
+      "reason": "source preserved in readable models bundle; regression checks required"
+    },
+    {
+      "path": "experiments\\analyze_training_sets.py",
+      "bytes": 5585,
+      "reason": "source preserved in readable models bundle; regression checks required"
+    },
+    {
+      "path": "experiments\\av_selected.py",
+      "bytes": 3460,
+      "reason": "source preserved in readable models bundle; regression checks required"
+    },
+    {
+      "path": "experiments\\benchmark_50k_gpu.py",
+      "bytes": 6529,
+      "reason": "source preserved in readable models bundle; regression checks required"
+    },
+    {
+      "path": "experiments\\benchmark_xlmr_fresh.py",
+      "bytes": 6542,
+      "reason": "source preserved in readable models bundle; regression checks required"
+    },
+    {
+      "path": "experiments\\candidate_fetch.py",
+      "bytes": 2006,
+      "reason": "source preserved in readable models bundle; regression checks required"
+    },
+    {
+      "path": "experiments\\candidate_probe.py",
+      "bytes": 10698,
+      "reason": "source preserved in readable models bundle; regression checks required"
+    },
+    {
+      "path": "experiments\\candidate_suite.py",
+      "bytes": 4146,
+      "reason": "source preserved in readable models bundle; regression checks required"
+    },
+    {
+      "path": "experiments\\check_backward.py",
+      "bytes": 2419,
+      "reason": "source preserved in readable models bundle; regression checks required"
+    },
+    {
+      "path": "experiments\\colab_full.py",
+      "bytes": 16121,
+      "reason": "source preserved in readable models bundle; regression checks required"
+    },
+    {
+      "path": "experiments\\data.py",
+      "bytes": 8632,
+      "reason": "source preserved in readable models bundle; regression checks required"
+    },
+    {
+      "path": "experiments\\data_variants.py",
+      "bytes": 5907,
+      "reason": "source preserved in readable models bundle; regression checks required"
+    },
+    {
+      "path": "experiments\\encoder_round3_queue.py",
+      "bytes": 3783,
+      "reason": "source preserved in readable models bundle; regression checks required"
+    },
+    {
+      "path": "experiments\\evaluation.py",
+      "bytes": 4938,
+      "reason": "source preserved in readable models bundle; regression checks required"
+    },
+    {
+      "path": "experiments\\expand_24k_to_50k.py",
+      "bytes": 12553,
+      "reason": "source preserved in readable models bundle; regression checks required"
+    },
+    {
+      "path": "experiments\\export_ensemble.py",
+      "bytes": 8945,
+      "reason": "source preserved in readable models bundle; regression checks required"
+    },
+    {
+      "path": "experiments\\followup.py",
+      "bytes": 6850,
+      "reason": "source preserved in readable models bundle; regression checks required"
+    },
+    {
+      "path": "experiments\\gliner_training.py",
+      "bytes": 19255,
+      "reason": "source preserved in readable models bundle; regression checks required"
+    },
+    {
+      "path": "experiments\\gpu_lease.py",
+      "bytes": 1296,
+      "reason": "source preserved in readable models bundle; regression checks required"
+    },
+    {
+      "path": "experiments\\gpu_tuning_controller.py",
+      "bytes": 3784,
+      "reason": "source preserved in readable models bundle; regression checks required"
+    },
+    {
+      "path": "experiments\\kaggle_submit.py",
+      "bytes": 4530,
+      "reason": "source preserved in readable models bundle; regression checks required"
+    },
+    {
+      "path": "experiments\\leaderboard_metric_audit.py",
+      "bytes": 9788,
+      "reason": "source preserved in readable models bundle; regression checks required"
+    },
+    {
+      "path": "experiments\\liberta_50k_optimized.py",
+      "bytes": 8532,
+      "reason": "source preserved in readable models bundle; regression checks required"
+    },
+    {
+      "path": "experiments\\liberta_offsets.py",
+      "bytes": 3997,
+      "reason": "source preserved in readable models bundle; regression checks required"
+    },
+    {
+      "path": "experiments\\local_50k.py",
+      "bytes": 4668,
+      "reason": "source preserved in readable models bundle; regression checks required"
+    },
+    {
+      "path": "experiments\\local_50k_optimized.py",
+      "bytes": 8420,
+      "reason": "source preserved in readable models bundle; regression checks required"
+    },
+    {
+      "path": "experiments\\make_loc_subset.py",
+      "bytes": 7138,
+      "reason": "source preserved in readable models bundle; regression checks required"
+    },
+    {
+      "path": "experiments\\make_ua_90k10k.py",
+      "bytes": 7405,
+      "reason": "source preserved in readable models bundle; regression checks required"
+    },
+    {
+      "path": "experiments\\metric_followup.py",
+      "bytes": 4018,
+      "reason": "source preserved in readable models bundle; regression checks required"
+    },
+    {
+      "path": "experiments\\metric_selection.py",
+      "bytes": 8779,
+      "reason": "source preserved in readable models bundle; regression checks required"
+    },
+    {
+      "path": "experiments\\new_encoders_queue.py",
+      "bytes": 2787,
+      "reason": "source preserved in readable models bundle; regression checks required"
+    },
+    {
+      "path": "experiments\\pause_training.py",
+      "bytes": 2742,
+      "reason": "source preserved in readable models bundle; regression checks required"
+    },
+    {
+      "path": "experiments\\performance_helpers.py",
+      "bytes": 2995,
+      "reason": "source preserved in readable models bundle; regression checks required"
+    },
+    {
+      "path": "experiments\\probe_24k_generalization.py",
+      "bytes": 2278,
+      "reason": "source preserved in readable models bundle; regression checks required"
+    },
+    {
+      "path": "experiments\\review_training.py",
+      "bytes": 7432,
+      "reason": "source preserved in readable models bundle; regression checks required"
+    },
+    {
+      "path": "experiments\\run.py",
+      "bytes": 20970,
+      "reason": "source preserved in readable models bundle; regression checks required"
+    },
+    {
+      "path": "experiments\\smoke.py",
+      "bytes": 1681,
+      "reason": "source preserved in readable models bundle; regression checks required"
+    },
+    {
+      "path": "experiments\\status.py",
+      "bytes": 1379,
+      "reason": "source preserved in readable models bundle; regression checks required"
+    },
+    {
+      "path": "experiments\\suite.py",
+      "bytes": 5491,
+      "reason": "source preserved in readable models bundle; regression checks required"
+    },
+    {
+      "path": "experiments\\test_colab_checkpoint.py",
+      "bytes": 3117,
+      "reason": "source preserved in readable models bundle; regression checks required"
+    },
+    {
+      "path": "experiments\\test_data_variants.py",
+      "bytes": 1524,
+      "reason": "source preserved in readable models bundle; regression checks required"
+    },
+    {
+      "path": "experiments\\test_performance_helpers.py",
+      "bytes": 2963,
+      "reason": "source preserved in readable models bundle; regression checks required"
+    },
+    {
+      "path": "experiments\\test_pipeline.py",
+      "bytes": 3904,
+      "reason": "source preserved in readable models bundle; regression checks required"
+    },
+    {
+      "path": "experiments\\test_tokenizer_factory.py",
+      "bytes": 1506,
+      "reason": "source preserved in readable models bundle; regression checks required"
+    },
+    {
+      "path": "experiments\\tokenizer_factory.py",
+      "bytes": 800,
+      "reason": "source preserved in readable models bundle; regression checks required"
+    },
+    {
+      "path": "experiments\\train_remaining_50k.py",
+      "bytes": 3546,
+      "reason": "source preserved in readable models bundle; regression checks required"
+    },
+    {
+      "path": "experiments\\__init__.py",
+      "bytes": 78,
+      "reason": "source preserved in readable models bundle; regression checks required"
+    },
+    {
+      "path": "colab\\launch_ua90_10.py",
+      "bytes": 4897,
+      "reason": "source preserved in models bundle"
+    },
+    {
+      "path": "A4_50k_expanded_from_24k.zip",
+      "bytes": 8828804,
+      "reason": "redundant archive; full unpacked predictions/data/reports retained; delivery archive replaced after verification"
+    },
+    {
+      "path": "A4_all_submitted_models_metric_audit.zip",
+      "bytes": 217270,
+      "reason": "redundant archive; full unpacked predictions/data/reports retained; delivery archive replaced after verification"
+    },
+    {
+      "path": "A4_ensemble_exports_all.zip",
+      "bytes": 130420468,
+      "reason": "redundant archive; full unpacked predictions/data/reports retained; delivery archive replaced after verification"
+    },
+    {
+      "path": "A4_ensemble_priority6.zip",
+      "bytes": 55844999,
+      "reason": "redundant archive; full unpacked predictions/data/reports retained; delivery archive replaced after verification"
+    },
+    {
+      "path": "A4_loc_23602_positive_2360_empty.zip",
+      "bytes": 5286739,
+      "reason": "redundant archive; full unpacked predictions/data/reports retained; delivery archive replaced after verification"
+    },
+    {
+      "path": "A4_UA_100k_90k_LOC_10k_empty.zip",
+      "bytes": 17363478,
+      "reason": "redundant archive; full unpacked predictions/data/reports retained; delivery archive replaced after verification"
+    },
+    {
+      "path": "A4_WORK_REPORT.md",
+      "bytes": 16408,
+      "reason": "content preserved in original_documentation.json and consolidated README"
+    },
+    {
+      "path": "DECISIONS.md",
+      "bytes": 4215,
+      "reason": "content preserved in original_documentation.json and consolidated README"
+    },
+    {
+      "path": "GLiNER_xlarge_LoRA_24k_ensemble.zip",
+      "bytes": 794231,
+      "reason": "redundant archive; full unpacked predictions/data/reports retained; delivery archive replaced after verification"
+    },
+    {
+      "path": "colab\\README.md",
+      "bytes": 4885,
+      "reason": "content preserved in original_documentation.json and consolidated README"
+    },
+    {
+      "path": "predictions\\ensemble\\README.md",
+      "bytes": 5263,
+      "reason": "content preserved in original_documentation.json and consolidated README"
+    },
+    {
+      "path": "predictions\\ensemble\\verify_exports.py",
+      "bytes": 1739,
+      "reason": "duplicate source replaced by models CLI and verify-exports command"
+    },
+    {
+      "path": "experiments\\ALL_MODELS.md",
+      "bytes": 2569,
+      "reason": "content preserved in original_documentation.json and consolidated README"
+    },
+    {
+      "path": "experiments\\IMPLEMENTATION_STATUS.md",
+      "bytes": 2441,
+      "reason": "content preserved in original_documentation.json and consolidated README"
+    },
+    {
+      "path": "experiments\\README.md",
+      "bytes": 5958,
+      "reason": "content preserved in original_documentation.json and consolidated README"
+    },
+    {
+      "path": "experiments\\ROUND2.md",
+      "bytes": 4531,
+      "reason": "content preserved in original_documentation.json and consolidated README"
+    },
+    {
+      "path": "predictions\\ensemble\\code\\experiments\\analysis.py",
+      "bytes": 1554,
+      "reason": "duplicate source replaced by models CLI and verify-exports command"
+    },
+    {
+      "path": "predictions\\ensemble\\code\\experiments\\candidate_probe.py",
+      "bytes": 10698,
+      "reason": "duplicate source replaced by models CLI and verify-exports command"
+    },
+    {
+      "path": "predictions\\ensemble\\code\\experiments\\data.py",
+      "bytes": 8632,
+      "reason": "duplicate source replaced by models CLI and verify-exports command"
+    },
+    {
+      "path": "predictions\\ensemble\\code\\experiments\\evaluation.py",
+      "bytes": 4938,
+      "reason": "duplicate source replaced by models CLI and verify-exports command"
+    },
+    {
+      "path": "predictions\\ensemble\\code\\experiments\\export_ensemble.py",
+      "bytes": 8945,
+      "reason": "duplicate source replaced by models CLI and verify-exports command"
+    },
+    {
+      "path": "predictions\\ensemble\\code\\experiments\\gliner_training.py",
+      "bytes": 19255,
+      "reason": "duplicate source replaced by models CLI and verify-exports command"
+    },
+    {
+      "path": "predictions\\ensemble\\code\\experiments\\gpu_lease.py",
+      "bytes": 1296,
+      "reason": "duplicate source replaced by models CLI and verify-exports command"
+    },
+    {
+      "path": "predictions\\ensemble\\code\\experiments\\liberta_offsets.py",
+      "bytes": 3997,
+      "reason": "duplicate source replaced by models CLI and verify-exports command"
+    },
+    {
+      "path": "predictions\\ensemble\\code\\experiments\\run.py",
+      "bytes": 20970,
+      "reason": "duplicate source replaced by models CLI and verify-exports command"
+    },
+    {
+      "path": "predictions\\ensemble\\code\\experiments\\test_tokenizer_factory.py",
+      "bytes": 1506,
+      "reason": "duplicate source replaced by models CLI and verify-exports command"
+    },
+    {
+      "path": "predictions\\ensemble\\code\\experiments\\tokenizer_factory.py",
+      "bytes": 800,
+      "reason": "duplicate source replaced by models CLI and verify-exports command"
+    },
+    {
+      "path": "predictions\\ensemble\\code\\experiments\\__init__.py",
+      "bytes": 78,
+      "reason": "duplicate source replaced by models CLI and verify-exports command"
+    },
+    {
+      "path": "predictions\\ensemble\\code\\experiments\\__pycache__\\evaluation.cpython-312.pyc",
+      "bytes": 9044,
+      "reason": "duplicate source replaced by models CLI and verify-exports command"
+    },
+    {
+      "path": "predictions\\ensemble\\code\\experiments\\__pycache__\\export_ensemble.cpython-312.pyc",
+      "bytes": 19967,
+      "reason": "duplicate source replaced by models CLI and verify-exports command"
+    },
+    {
+      "path": "predictions\\ensemble\\code\\experiments\\__pycache__\\__init__.cpython-312.pyc",
+      "bytes": 238,
+      "reason": "duplicate source replaced by models CLI and verify-exports command"
+    },
+    {
+      "path": "experiments\\__pycache__\\all_models_queue.cpython-312.pyc",
+      "bytes": 6253,
+      "reason": "regenerable Python cache"
+    },
+    {
+      "path": "experiments\\__pycache__\\analysis.cpython-312.pyc",
+      "bytes": 3079,
+      "reason": "regenerable Python cache"
+    },
+    {
+      "path": "experiments\\__pycache__\\benchmark_50k_gpu.cpython-312.pyc",
+      "bytes": 12859,
+      "reason": "regenerable Python cache"
+    },
+    {
+      "path": "experiments\\__pycache__\\benchmark_xlmr_fresh.cpython-312.pyc",
+      "bytes": 12907,
+      "reason": "regenerable Python cache"
+    },
+    {
+      "path": "experiments\\__pycache__\\candidate_fetch.cpython-312.pyc",
+      "bytes": 3151,
+      "reason": "regenerable Python cache"
+    },
+    {
+      "path": "experiments\\__pycache__\\candidate_probe.cpython-312.pyc",
+      "bytes": 21627,
+      "reason": "regenerable Python cache"
+    },
+    {
+      "path": "experiments\\__pycache__\\candidate_suite.cpython-312.pyc",
+      "bytes": 7054,
+      "reason": "regenerable Python cache"
+    },
+    {
+      "path": "experiments\\__pycache__\\check_backward.cpython-312.pyc",
+      "bytes": 5099,
+      "reason": "regenerable Python cache"
+    },
+    {
+      "path": "experiments\\__pycache__\\colab_full.cpython-312.pyc",
+      "bytes": 28256,
+      "reason": "regenerable Python cache"
+    },
+    {
+      "path": "experiments\\__pycache__\\data.cpython-312.pyc",
+      "bytes": 15796,
+      "reason": "regenerable Python cache"
+    },
+    {
+      "path": "experiments\\__pycache__\\data_variants.cpython-312.pyc",
+      "bytes": 10600,
+      "reason": "regenerable Python cache"
+    },
+    {
+      "path": "experiments\\__pycache__\\encoder_round3_queue.cpython-312.pyc",
+      "bytes": 5714,
+      "reason": "regenerable Python cache"
+    },
+    {
+      "path": "experiments\\__pycache__\\evaluation.cpython-312.pyc",
+      "bytes": 9022,
+      "reason": "regenerable Python cache"
+    },
+    {
+      "path": "experiments\\__pycache__\\expand_24k_to_50k.cpython-312.pyc",
+      "bytes": 25541,
+      "reason": "regenerable Python cache"
+    },
+    {
+      "path": "experiments\\__pycache__\\export_ensemble.cpython-312.pyc",
+      "bytes": 19901,
+      "reason": "regenerable Python cache"
+    },
+    {
+      "path": "experiments\\__pycache__\\followup.cpython-312.pyc",
+      "bytes": 10770,
+      "reason": "regenerable Python cache"
+    },
+    {
+      "path": "experiments\\__pycache__\\gliner_training.cpython-312.pyc",
+      "bytes": 35040,
+      "reason": "regenerable Python cache"
+    },
+    {
+      "path": "experiments\\__pycache__\\gpu_lease.cpython-312.pyc",
+      "bytes": 3212,
+      "reason": "regenerable Python cache"
+    },
+    {
+      "path": "experiments\\__pycache__\\gpu_tuning_controller.cpython-312.pyc",
+      "bytes": 7085,
+      "reason": "regenerable Python cache"
+    },
+    {
+      "path": "experiments\\__pycache__\\kaggle_submit.cpython-312.pyc",
+      "bytes": 7814,
+      "reason": "regenerable Python cache"
+    },
+    {
+      "path": "experiments\\__pycache__\\liberta_50k_optimized.cpython-312.pyc",
+      "bytes": 16989,
+      "reason": "regenerable Python cache"
+    },
+    {
+      "path": "experiments\\__pycache__\\liberta_offsets.cpython-312.pyc",
+      "bytes": 7866,
+      "reason": "regenerable Python cache"
+    },
+    {
+      "path": "experiments\\__pycache__\\local_50k.cpython-312.pyc",
+      "bytes": 9631,
+      "reason": "regenerable Python cache"
+    },
+    {
+      "path": "experiments\\__pycache__\\local_50k_optimized.cpython-312.pyc",
+      "bytes": 16840,
+      "reason": "regenerable Python cache"
+    },
+    {
+      "path": "experiments\\__pycache__\\make_loc_subset.cpython-312.pyc",
+      "bytes": 13281,
+      "reason": "regenerable Python cache"
+    },
+    {
+      "path": "experiments\\__pycache__\\make_ua_90k10k.cpython-312.pyc",
+      "bytes": 13403,
+      "reason": "regenerable Python cache"
+    },
+    {
+      "path": "experiments\\__pycache__\\metric_selection.cpython-312.pyc",
+      "bytes": 18067,
+      "reason": "regenerable Python cache"
+    },
+    {
+      "path": "experiments\\__pycache__\\new_encoders_queue.cpython-312.pyc",
+      "bytes": 4784,
+      "reason": "regenerable Python cache"
+    },
+    {
+      "path": "experiments\\__pycache__\\pause_training.cpython-312.pyc",
+      "bytes": 5453,
+      "reason": "regenerable Python cache"
+    },
+    {
+      "path": "experiments\\__pycache__\\performance_helpers.cpython-312.pyc",
+      "bytes": 5646,
+      "reason": "regenerable Python cache"
+    },
+    {
+      "path": "experiments\\__pycache__\\review_training.cpython-312.pyc",
+      "bytes": 13836,
+      "reason": "regenerable Python cache"
+    },
+    {
+      "path": "experiments\\__pycache__\\run.cpython-312.pyc",
+      "bytes": 36498,
+      "reason": "regenerable Python cache"
+    },
+    {
+      "path": "experiments\\__pycache__\\smoke.cpython-312.pyc",
+      "bytes": 2893,
+      "reason": "regenerable Python cache"
+    },
+    {
+      "path": "experiments\\__pycache__\\status.cpython-312.pyc",
+      "bytes": 2116,
+      "reason": "regenerable Python cache"
+    },
+    {
+      "path": "experiments\\__pycache__\\suite.cpython-312.pyc",
+      "bytes": 8478,
+      "reason": "regenerable Python cache"
+    },
+    {
+      "path": "experiments\\__pycache__\\test_colab_checkpoint.cpython-312.pyc",
+      "bytes": 7630,
+      "reason": "regenerable Python cache"
+    },
+    {
+      "path": "experiments\\__pycache__\\test_data_variants.cpython-312.pyc",
+      "bytes": 4689,
+      "reason": "regenerable Python cache"
+    },
+    {
+      "path": "experiments\\__pycache__\\test_performance_helpers.cpython-312.pyc",
+      "bytes": 6252,
+      "reason": "regenerable Python cache"
+    },
+    {
+      "path": "experiments\\__pycache__\\test_pipeline.cpython-312.pyc",
+      "bytes": 8800,
+      "reason": "regenerable Python cache"
+    },
+    {
+      "path": "experiments\\__pycache__\\test_tokenizer_factory.cpython-312.pyc",
+      "bytes": 3360,
+      "reason": "regenerable Python cache"
+    },
+    {
+      "path": "experiments\\__pycache__\\tokenizer_factory.cpython-312.pyc",
+      "bytes": 1459,
+      "reason": "regenerable Python cache"
+    },
+    {
+      "path": "experiments\\__pycache__\\__init__.cpython-312.pyc",
+      "bytes": 216,
+      "reason": "regenerable Python cache"
+    },
+    {
+      "path": "artifacts\\expanded_50k_from_24k\\README.md",
+      "bytes": 1974,
+      "reason": "content preserved in original_documentation.json and consolidated README"
+    },
+    {
+      "path": "artifacts\\loc_positive_23602_negative_2360\\README.md",
+      "bytes": 1616,
+      "reason": "content preserved in original_documentation.json and consolidated README"
+    },
+    {
+      "path": "artifacts\\new_encoders\\RESULTS.md",
+      "bytes": 676,
+      "reason": "content preserved in original_documentation.json and consolidated README"
+    },
+    {
+      "path": "artifacts\\screening\\RESULTS.md",
+      "bytes": 1992,
+      "reason": "content preserved in original_documentation.json and consolidated README"
+    },
+    {
+      "path": "artifacts\\smoke_balanced\\checked_stderr.log",
+      "bytes": 1720,
+      "reason": "disposable smoke run, not a full experiment"
+    },
+    {
+      "path": "artifacts\\smoke_balanced\\checked_stdout.log",
+      "bytes": 3736,
+      "reason": "disposable smoke run, not a full experiment"
+    },
+    {
+      "path": "artifacts\\ua_100k_loc90_empty10\\README.md",
+      "bytes": 1785,
+      "reason": "content preserved in original_documentation.json and consolidated README"
+    },
+    {
+      "path": "artifacts\\data_paired_baseline\\prepared\\arrow\\json\\default-799a3fd89e41e8f7\\0.0.0\\fd36e719ef4622b68c8a653acedc0de994c84ff8d005b98b3a6dcf1978154481\\dataset_info.json",
+      "bytes": 747,
+      "reason": "regenerable Arrow encoding cache; prepared JSONL/manifests retained"
+    },
+    {
+      "path": "artifacts\\data_paired_baseline\\prepared\\arrow\\json\\default-799a3fd89e41e8f7\\0.0.0\\fd36e719ef4622b68c8a653acedc0de994c84ff8d005b98b3a6dcf1978154481\\json-train.arrow",
+      "bytes": 5701136,
+      "reason": "regenerable Arrow encoding cache; prepared JSONL/manifests retained"
+    },
+    {
+      "path": "artifacts\\data_paired_baseline\\runs\\xlmr_paired_baseline\\encoded_arrow\\generator\\default-fcf10bdf403b602e\\0.0.0\\dataset_info.json",
+      "bytes": 666,
+      "reason": "regenerable Arrow encoding cache; prepared JSONL/manifests retained"
+    },
+    {
+      "path": "artifacts\\data_paired_baseline\\runs\\xlmr_paired_baseline\\encoded_arrow\\generator\\default-fcf10bdf403b602e\\0.0.0\\generator-train.arrow",
+      "bytes": 9322896,
+      "reason": "regenerable Arrow encoding cache; prepared JSONL/manifests retained"
+    },
+    {
+      "path": "artifacts\\data_ua93_ru07\\prepared\\arrow\\json\\default-f2ff540352e079e0\\0.0.0\\fd36e719ef4622b68c8a653acedc0de994c84ff8d005b98b3a6dcf1978154481\\dataset_info.json",
+      "bytes": 664,
+      "reason": "regenerable Arrow encoding cache; prepared JSONL/manifests retained"
+    },
+    {
+      "path": "artifacts\\data_ua93_ru07\\prepared\\arrow\\json\\default-f2ff540352e079e0\\0.0.0\\fd36e719ef4622b68c8a653acedc0de994c84ff8d005b98b3a6dcf1978154481\\json-train.arrow",
+      "bytes": 5349536,
+      "reason": "regenerable Arrow encoding cache; prepared JSONL/manifests retained"
+    },
+    {
+      "path": "artifacts\\data_ua93_ru07\\runs\\xlmr_ua93_ru07\\encoded_arrow\\generator\\default-c016e6e93d0c37c2\\0.0.0\\dataset_info.json",
+      "bytes": 666,
+      "reason": "regenerable Arrow encoding cache; prepared JSONL/manifests retained"
+    },
+    {
+      "path": "artifacts\\data_ua93_ru07\\runs\\xlmr_ua93_ru07\\encoded_arrow\\generator\\default-c016e6e93d0c37c2\\0.0.0\\generator-train.arrow",
+      "bytes": 9514840,
+      "reason": "regenerable Arrow encoding cache; prepared JSONL/manifests retained"
+    },
+    {
+      "path": "artifacts\\data_ua_only\\prepared\\arrow\\json\\default-501d3e61719abbe7\\0.0.0\\fd36e719ef4622b68c8a653acedc0de994c84ff8d005b98b3a6dcf1978154481\\dataset_info.json",
+      "bytes": 664,
+      "reason": "regenerable Arrow encoding cache; prepared JSONL/manifests retained"
+    },
+    {
+      "path": "artifacts\\data_ua_only\\prepared\\arrow\\json\\default-501d3e61719abbe7\\0.0.0\\fd36e719ef4622b68c8a653acedc0de994c84ff8d005b98b3a6dcf1978154481\\json-train.arrow",
+      "bytes": 5279320,
+      "reason": "regenerable Arrow encoding cache; prepared JSONL/manifests retained"
+    },
+    {
+      "path": "artifacts\\data_ua_only\\runs\\xlmr_ua_only\\encoded_arrow\\generator\\default-dbdeb55472647c4d\\0.0.0\\dataset_info.json",
+      "bytes": 666,
+      "reason": "regenerable Arrow encoding cache; prepared JSONL/manifests retained"
+    },
+    {
+      "path": "artifacts\\data_ua_only\\runs\\xlmr_ua_only\\encoded_arrow\\generator\\default-dbdeb55472647c4d\\0.0.0\\generator-train.arrow",
+      "bytes": 9444584,
+      "reason": "regenerable Arrow encoding cache; prepared JSONL/manifests retained"
+    },
+    {
+      "path": "artifacts\\encoder_round3\\prepared\\arrow\\json\\default-a38d5c91b71bbc66\\0.0.0\\fd36e719ef4622b68c8a653acedc0de994c84ff8d005b98b3a6dcf1978154481\\dataset_info.json",
+      "bytes": 664,
+      "reason": "regenerable Arrow encoding cache; prepared JSONL/manifests retained"
+    },
+    {
+      "path": "artifacts\\encoder_round3\\prepared\\arrow\\json\\default-a38d5c91b71bbc66\\0.0.0\\fd36e719ef4622b68c8a653acedc0de994c84ff8d005b98b3a6dcf1978154481\\json-train.arrow",
+      "bytes": 5645048,
+      "reason": "regenerable Arrow encoding cache; prepared JSONL/manifests retained"
+    },
+    {
+      "path": "artifacts\\encoder_round3\\runs\\liberta_v2_adamw_linear_24k\\encoded_arrow\\generator\\default-049e01ff857a4d9b\\0.0.0\\dataset_info.json",
+      "bytes": 669,
+      "reason": "regenerable Arrow encoding cache; prepared JSONL/manifests retained"
+    },
+    {
+      "path": "artifacts\\encoder_round3\\runs\\liberta_v2_adamw_linear_24k\\encoded_arrow\\generator\\default-049e01ff857a4d9b\\0.0.0\\generator-train.arrow",
+      "bytes": 10853432,
+      "reason": "regenerable Arrow encoding cache; prepared JSONL/manifests retained"
+    },
+    {
+      "path": "artifacts\\encoder_round3\\runs\\mmbert_small_adamw_linear_24k\\encoded_arrow\\generator\\default-b9863af788165c0b\\0.0.0\\dataset_info.json",
+      "bytes": 669,
+      "reason": "regenerable Arrow encoding cache; prepared JSONL/manifests retained"
+    },
+    {
+      "path": "artifacts\\encoder_round3\\runs\\mmbert_small_adamw_linear_24k\\encoded_arrow\\generator\\default-b9863af788165c0b\\0.0.0\\generator-train.arrow",
+      "bytes": 11324072,
+      "reason": "regenerable Arrow encoding cache; prepared JSONL/manifests retained"
+    },
+    {
+      "path": "artifacts\\encoder_round3\\runs\\modern_liberta_adamw_linear_24k\\encoded_arrow\\generator\\default-fdaf775369ff1612\\0.0.0\\dataset_info.json",
+      "bytes": 669,
+      "reason": "regenerable Arrow encoding cache; prepared JSONL/manifests retained"
+    },
+    {
+      "path": "artifacts\\encoder_round3\\runs\\modern_liberta_adamw_linear_24k\\encoded_arrow\\generator\\default-fdaf775369ff1612\\0.0.0\\generator-train.arrow",
+      "bytes": 10853432,
+      "reason": "regenerable Arrow encoding cache; prepared JSONL/manifests retained"
+    },
+    {
+      "path": "artifacts\\encoder_round3\\runs\\xlmr_large_adamw_cosine_24k\\encoded_arrow\\generator\\default-41323cff346c6a02\\0.0.0\\dataset_info.json",
+      "bytes": 666,
+      "reason": "regenerable Arrow encoding cache; prepared JSONL/manifests retained"
+    },
+    {
+      "path": "artifacts\\encoder_round3\\runs\\xlmr_large_adamw_cosine_24k\\encoded_arrow\\generator\\default-41323cff346c6a02\\0.0.0\\generator-train.arrow",
+      "bytes": 9783904,
+      "reason": "regenerable Arrow encoding cache; prepared JSONL/manifests retained"
+    },
+    {
+      "path": "artifacts\\expanded_50k_from_24k\\prepared\\arrow\\json\\default-77a9b19af58d1a2a\\0.0.0\\fd36e719ef4622b68c8a653acedc0de994c84ff8d005b98b3a6dcf1978154481\\dataset_info.json",
+      "bytes": 667,
+      "reason": "regenerable Arrow encoding cache; prepared JSONL/manifests retained"
+    },
+    {
+      "path": "artifacts\\expanded_50k_from_24k\\prepared\\arrow\\json\\default-77a9b19af58d1a2a\\0.0.0\\fd36e719ef4622b68c8a653acedc0de994c84ff8d005b98b3a6dcf1978154481\\json-train.arrow",
+      "bytes": 11793328,
+      "reason": "regenerable Arrow encoding cache; prepared JSONL/manifests retained"
+    },
+    {
+      "path": "artifacts\\expanded_50k_from_24k\\runs\\liberta_v2_adamw_linear_50k\\encoded_arrow\\generator\\default-dd7d32d30834609f\\0.0.0\\dataset_info.json",
+      "bytes": 669,
+      "reason": "regenerable Arrow encoding cache; prepared JSONL/manifests retained"
+    },
+    {
+      "path": "artifacts\\expanded_50k_from_24k\\runs\\liberta_v2_adamw_linear_50k\\encoded_arrow\\generator\\default-dd7d32d30834609f\\0.0.0\\generator-train.arrow",
+      "bytes": 22625600,
+      "reason": "regenerable Arrow encoding cache; prepared JSONL/manifests retained"
+    },
+    {
+      "path": "artifacts\\expanded_50k_from_24k\\runs\\modern_liberta_50k_expanded_local\\encoded_arrow\\generator\\default-5c4ca69020c4b33d\\0.0.0\\dataset_info.json",
+      "bytes": 669,
+      "reason": "regenerable Arrow encoding cache; prepared JSONL/manifests retained"
+    },
+    {
+      "path": "artifacts\\expanded_50k_from_24k\\runs\\modern_liberta_50k_expanded_local\\encoded_arrow\\generator\\default-5c4ca69020c4b33d\\0.0.0\\generator-train.arrow",
+      "bytes": 22625600,
+      "reason": "regenerable Arrow encoding cache; prepared JSONL/manifests retained"
+    },
+    {
+      "path": "artifacts\\expanded_50k_from_24k\\runs\\xlmr_large_adamw_cosine_50k\\encoded_arrow\\generator\\default-db69fce5d131ea86\\0.0.0\\dataset_info.json",
+      "bytes": 669,
+      "reason": "regenerable Arrow encoding cache; prepared JSONL/manifests retained"
+    },
+    {
+      "path": "artifacts\\expanded_50k_from_24k\\runs\\xlmr_large_adamw_cosine_50k\\encoded_arrow\\generator\\default-db69fce5d131ea86\\0.0.0\\generator-train.arrow",
+      "bytes": 20408568,
+      "reason": "regenerable Arrow encoding cache; prepared JSONL/manifests retained"
+    },
+    {
+      "path": "artifacts\\expanded_50k_from_24k\\runs\\xlmr_large_cosine_50k_fresh_optimized\\encoded_arrow\\generator\\default-2913a4cda6df1d4e\\0.0.0\\dataset_info.json",
+      "bytes": 669,
+      "reason": "regenerable Arrow encoding cache; prepared JSONL/manifests retained"
+    },
+    {
+      "path": "artifacts\\expanded_50k_from_24k\\runs\\xlmr_large_cosine_50k_fresh_optimized\\encoded_arrow\\generator\\default-2913a4cda6df1d4e\\0.0.0\\generator-train.arrow",
+      "bytes": 20408568,
+      "reason": "regenerable Arrow encoding cache; prepared JSONL/manifests retained"
+    },
+    {
+      "path": "artifacts\\gliner_smoke\\runs\\multi_smoke\\alignment.json",
+      "bytes": 130,
+      "reason": "disposable smoke run, not a full experiment"
+    },
+    {
+      "path": "artifacts\\gliner_smoke\\runs\\multi_smoke\\best_epoch.json",
+      "bytes": 48,
+      "reason": "disposable smoke run, not a full experiment"
+    },
+    {
+      "path": "artifacts\\gliner_smoke\\runs\\multi_smoke\\best_lora_state.pt",
+      "bytes": 1157144143,
+      "reason": "disposable smoke run, not a full experiment"
+    },
+    {
+      "path": "artifacts\\gliner_smoke\\runs\\multi_smoke\\calibration_errors.json",
+      "bytes": 2,
+      "reason": "disposable smoke run, not a full experiment"
+    },
+    {
+      "path": "artifacts\\gliner_smoke\\runs\\multi_smoke\\calibration_predictions.json",
+      "bytes": 373,
+      "reason": "disposable smoke run, not a full experiment"
+    },
+    {
+      "path": "artifacts\\gliner_smoke\\runs\\multi_smoke\\config.json",
+      "bytes": 395,
+      "reason": "disposable smoke run, not a full experiment"
+    },
+    {
+      "path": "artifacts\\gliner_smoke\\runs\\multi_smoke\\decoder.json",
+      "bytes": 5745,
+      "reason": "disposable smoke run, not a full experiment"
+    },
+    {
+      "path": "artifacts\\gliner_smoke\\runs\\multi_smoke\\development_errors.json",
+      "bytes": 806,
+      "reason": "disposable smoke run, not a full experiment"
+    },
+    {
+      "path": "artifacts\\gliner_smoke\\runs\\multi_smoke\\development_predictions.json",
+      "bytes": 512,
+      "reason": "disposable smoke run, not a full experiment"
+    },
+    {
+      "path": "artifacts\\gliner_smoke\\runs\\multi_smoke\\history.json",
+      "bytes": 709,
+      "reason": "disposable smoke run, not a full experiment"
+    },
+    {
+      "path": "artifacts\\gliner_smoke\\runs\\multi_smoke\\result.json",
+      "bytes": 2128,
+      "reason": "disposable smoke run, not a full experiment"
+    },
+    {
+      "path": "artifacts\\gliner_smoke\\runs\\multi_smoke_v2\\alignment.json",
+      "bytes": 130,
+      "reason": "disposable smoke run, not a full experiment"
+    },
+    {
+      "path": "artifacts\\gliner_smoke\\runs\\multi_smoke_v2\\best_epoch.json",
+      "bytes": 48,
+      "reason": "disposable smoke run, not a full experiment"
+    },
+    {
+      "path": "artifacts\\gliner_smoke\\runs\\multi_smoke_v2\\best_lora_state.pt",
+      "bytes": 1157144143,
+      "reason": "disposable smoke run, not a full experiment"
+    },
+    {
+      "path": "artifacts\\gliner_smoke\\runs\\multi_smoke_v2\\calibration_errors.json",
+      "bytes": 2,
+      "reason": "disposable smoke run, not a full experiment"
+    },
+    {
+      "path": "artifacts\\gliner_smoke\\runs\\multi_smoke_v2\\calibration_predictions.json",
+      "bytes": 373,
+      "reason": "disposable smoke run, not a full experiment"
+    },
+    {
+      "path": "artifacts\\gliner_smoke\\runs\\multi_smoke_v2\\config.json",
+      "bytes": 395,
+      "reason": "disposable smoke run, not a full experiment"
+    },
+    {
+      "path": "artifacts\\gliner_smoke\\runs\\multi_smoke_v2\\decoder.json",
+      "bytes": 5745,
+      "reason": "disposable smoke run, not a full experiment"
+    },
+    {
+      "path": "artifacts\\gliner_smoke\\runs\\multi_smoke_v2\\development_errors.json",
+      "bytes": 806,
+      "reason": "disposable smoke run, not a full experiment"
+    },
+    {
+      "path": "artifacts\\gliner_smoke\\runs\\multi_smoke_v2\\development_predictions.json",
+      "bytes": 513,
+      "reason": "disposable smoke run, not a full experiment"
+    },
+    {
+      "path": "artifacts\\gliner_smoke\\runs\\multi_smoke_v2\\gradient_flow.json",
+      "bytes": 8914,
+      "reason": "disposable smoke run, not a full experiment"
+    },
+    {
+      "path": "artifacts\\gliner_smoke\\runs\\multi_smoke_v2\\history.json",
+      "bytes": 844,
+      "reason": "disposable smoke run, not a full experiment"
+    },
+    {
+      "path": "artifacts\\gliner_smoke\\runs\\multi_smoke_v2\\result.json",
+      "bytes": 2131,
+      "reason": "disposable smoke run, not a full experiment"
+    },
+    {
+      "path": "artifacts\\gliner_smoke\\runs\\multi_smoke_v2\\weight_update_check.json",
+      "bytes": 55,
+      "reason": "disposable smoke run, not a full experiment"
+    },
+    {
+      "path": "artifacts\\gliner_smoke\\runs\\xlarge_smoke\\alignment.json",
+      "bytes": 130,
+      "reason": "disposable smoke run, not a full experiment"
+    },
+    {
+      "path": "artifacts\\gliner_smoke\\runs\\xlarge_smoke\\best_epoch.json",
+      "bytes": 48,
+      "reason": "disposable smoke run, not a full experiment"
+    },
+    {
+      "path": "artifacts\\gliner_smoke\\runs\\xlarge_smoke\\best_lora_state.pt",
+      "bytes": 2437420193,
+      "reason": "disposable smoke run, not a full experiment"
+    },
+    {
+      "path": "artifacts\\gliner_smoke\\runs\\xlarge_smoke\\calibration_errors.json",
+      "bytes": 2,
+      "reason": "disposable smoke run, not a full experiment"
+    },
+    {
+      "path": "artifacts\\gliner_smoke\\runs\\xlarge_smoke\\calibration_predictions.json",
+      "bytes": 943,
+      "reason": "disposable smoke run, not a full experiment"
+    },
+    {
+      "path": "artifacts\\gliner_smoke\\runs\\xlarge_smoke\\config.json",
+      "bytes": 379,
+      "reason": "disposable smoke run, not a full experiment"
+    },
+    {
+      "path": "artifacts\\gliner_smoke\\runs\\xlarge_smoke\\decoder.json",
+      "bytes": 5745,
+      "reason": "disposable smoke run, not a full experiment"
+    },
+    {
+      "path": "artifacts\\gliner_smoke\\runs\\xlarge_smoke\\development_errors.json",
+      "bytes": 873,
+      "reason": "disposable smoke run, not a full experiment"
+    },
+    {
+      "path": "artifacts\\gliner_smoke\\runs\\xlarge_smoke\\development_predictions.json",
+      "bytes": 4368,
+      "reason": "disposable smoke run, not a full experiment"
+    },
+    {
+      "path": "artifacts\\gliner_smoke\\runs\\xlarge_smoke\\gradient_flow.json",
+      "bytes": 15524,
+      "reason": "disposable smoke run, not a full experiment"
+    },
+    {
+      "path": "artifacts\\gliner_smoke\\runs\\xlarge_smoke\\history.json",
+      "bytes": 711,
+      "reason": "disposable smoke run, not a full experiment"
+    },
+    {
+      "path": "artifacts\\gliner_smoke\\runs\\xlarge_smoke\\result.json",
+      "bytes": 2115,
+      "reason": "disposable smoke run, not a full experiment"
+    },
+    {
+      "path": "artifacts\\gliner_smoke\\runs\\xlarge_smoke_v2\\alignment.json",
+      "bytes": 130,
+      "reason": "disposable smoke run, not a full experiment"
+    },
+    {
+      "path": "artifacts\\gliner_smoke\\runs\\xlarge_smoke_v2\\best_epoch.json",
+      "bytes": 48,
+      "reason": "disposable smoke run, not a full experiment"
+    },
+    {
+      "path": "artifacts\\gliner_smoke\\runs\\xlarge_smoke_v2\\best_lora_state.pt",
+      "bytes": 2437420193,
+      "reason": "disposable smoke run, not a full experiment"
+    },
+    {
+      "path": "artifacts\\gliner_smoke\\runs\\xlarge_smoke_v2\\calibration_errors.json",
+      "bytes": 2,
+      "reason": "disposable smoke run, not a full experiment"
+    },
+    {
+      "path": "artifacts\\gliner_smoke\\runs\\xlarge_smoke_v2\\calibration_predictions.json",
+      "bytes": 687,
+      "reason": "disposable smoke run, not a full experiment"
+    },
+    {
+      "path": "artifacts\\gliner_smoke\\runs\\xlarge_smoke_v2\\config.json",
+      "bytes": 379,
+      "reason": "disposable smoke run, not a full experiment"
+    },
+    {
+      "path": "artifacts\\gliner_smoke\\runs\\xlarge_smoke_v2\\decoder.json",
+      "bytes": 5745,
+      "reason": "disposable smoke run, not a full experiment"
+    },
+    {
+      "path": "artifacts\\gliner_smoke\\runs\\xlarge_smoke_v2\\development_errors.json",
+      "bytes": 873,
+      "reason": "disposable smoke run, not a full experiment"
+    },
+    {
+      "path": "artifacts\\gliner_smoke\\runs\\xlarge_smoke_v2\\development_predictions.json",
+      "bytes": 2858,
+      "reason": "disposable smoke run, not a full experiment"
+    },
+    {
+      "path": "artifacts\\gliner_smoke\\runs\\xlarge_smoke_v2\\gradient_flow.json",
+      "bytes": 15524,
+      "reason": "disposable smoke run, not a full experiment"
+    },
+    {
+      "path": "artifacts\\gliner_smoke\\runs\\xlarge_smoke_v2\\history.json",
+      "bytes": 847,
+      "reason": "disposable smoke run, not a full experiment"
+    },
+    {
+      "path": "artifacts\\gliner_smoke\\runs\\xlarge_smoke_v2\\result.json",
+      "bytes": 2118,
+      "reason": "disposable smoke run, not a full experiment"
+    },
+    {
+      "path": "artifacts\\gliner_smoke\\runs\\xlarge_smoke_v2\\weight_update_check.json",
+      "bytes": 55,
+      "reason": "disposable smoke run, not a full experiment"
+    },
+    {
+      "path": "artifacts\\gliner_training\\assets\\knowledgator__gliner-x-large\\README.md",
+      "bytes": 35493,
+      "reason": "content preserved in original_documentation.json and consolidated README"
+    },
+    {
+      "path": "artifacts\\gliner_training\\assets\\urchade__gliner_multi-v2.1\\README.md",
+      "bytes": 4770,
+      "reason": "content preserved in original_documentation.json and consolidated README"
+    },
+    {
+      "path": "artifacts\\new_encoders\\prepared\\arrow\\json\\default-7550e50d8e927e7b\\0.0.0\\fd36e719ef4622b68c8a653acedc0de994c84ff8d005b98b3a6dcf1978154481\\dataset_info.json",
+      "bytes": 664,
+      "reason": "regenerable Arrow encoding cache; prepared JSONL/manifests retained"
+    },
+    {
+      "path": "artifacts\\new_encoders\\prepared\\arrow\\json\\default-7550e50d8e927e7b\\0.0.0\\fd36e719ef4622b68c8a653acedc0de994c84ff8d005b98b3a6dcf1978154481\\json-train.arrow",
+      "bytes": 5645048,
+      "reason": "regenerable Arrow encoding cache; prepared JSONL/manifests retained"
+    },
+    {
+      "path": "artifacts\\new_encoders\\runs\\mmbert_base_24k\\encoded_arrow\\generator\\default-22300923a579c90a\\0.0.0\\dataset_info.json",
+      "bytes": 669,
+      "reason": "regenerable Arrow encoding cache; prepared JSONL/manifests retained"
+    },
+    {
+      "path": "artifacts\\new_encoders\\runs\\mmbert_base_24k\\encoded_arrow\\generator\\default-22300923a579c90a\\0.0.0\\generator-train.arrow",
+      "bytes": 11324072,
+      "reason": "regenerable Arrow encoding cache; prepared JSONL/manifests retained"
+    },
+    {
+      "path": "artifacts\\new_encoders\\runs\\xlmr_large_24k\\encoded_arrow\\generator\\default-282b7ad9481c5789\\0.0.0\\dataset_info.json",
+      "bytes": 666,
+      "reason": "regenerable Arrow encoding cache; prepared JSONL/manifests retained"
+    },
+    {
+      "path": "artifacts\\new_encoders\\runs\\xlmr_large_24k\\encoded_arrow\\generator\\default-282b7ad9481c5789\\0.0.0\\generator-train.arrow",
+      "bytes": 9783904,
+      "reason": "regenerable Arrow encoding cache; prepared JSONL/manifests retained"
+    },
+    {
+      "path": "artifacts\\screening\\prepared\\arrow\\json\\default-2f788e66066038d1\\0.0.0\\fd36e719ef4622b68c8a653acedc0de994c84ff8d005b98b3a6dcf1978154481\\dataset_info.json",
+      "bytes": 664,
+      "reason": "regenerable Arrow encoding cache; prepared JSONL/manifests retained"
+    },
+    {
+      "path": "artifacts\\screening\\prepared\\arrow\\json\\default-2f788e66066038d1\\0.0.0\\fd36e719ef4622b68c8a653acedc0de994c84ff8d005b98b3a6dcf1978154481\\json-train.arrow",
+      "bytes": 5645048,
+      "reason": "regenerable Arrow encoding cache; prepared JSONL/manifests retained"
+    },
+    {
+      "path": "artifacts\\screening\\runs\\mdeberta_adamw_linear\\encoded_arrow\\generator\\default-9f924750b66a09e4\\0.0.0\\dataset_info.json",
+      "bytes": 754,
+      "reason": "regenerable Arrow encoding cache; prepared JSONL/manifests retained"
+    },
+    {
+      "path": "artifacts\\screening\\runs\\mdeberta_adamw_linear\\encoded_arrow\\generator\\default-9f924750b66a09e4\\0.0.0\\generator-train.arrow",
+      "bytes": 12515064,
+      "reason": "regenerable Arrow encoding cache; prepared JSONL/manifests retained"
+    },
+    {
+      "path": "artifacts\\screening\\runs\\ukr_adamw_linear\\encoded_arrow\\generator\\default-a5d83d11d950c319\\0.0.0\\dataset_info.json",
+      "bytes": 669,
+      "reason": "regenerable Arrow encoding cache; prepared JSONL/manifests retained"
+    },
+    {
+      "path": "artifacts\\screening\\runs\\ukr_adamw_linear\\encoded_arrow\\generator\\default-a5d83d11d950c319\\0.0.0\\generator-train.arrow",
+      "bytes": 10164360,
+      "reason": "regenerable Arrow encoding cache; prepared JSONL/manifests retained"
+    },
+    {
+      "path": "artifacts\\screening\\runs\\xlmr_adafactor_linear\\encoded_arrow\\generator\\default-3e43a194e1ae50c3\\0.0.0\\dataset_info.json",
+      "bytes": 666,
+      "reason": "regenerable Arrow encoding cache; prepared JSONL/manifests retained"
+    },
+    {
+      "path": "artifacts\\screening\\runs\\xlmr_adafactor_linear\\encoded_arrow\\generator\\default-3e43a194e1ae50c3\\0.0.0\\generator-train.arrow",
+      "bytes": 9783904,
+      "reason": "regenerable Arrow encoding cache; prepared JSONL/manifests retained"
+    },
+    {
+      "path": "artifacts\\screening\\runs\\xlmr_adamw_cosine\\encoded_arrow\\generator\\default-eae13811c21c1b19\\0.0.0\\dataset_info.json",
+      "bytes": 666,
+      "reason": "regenerable Arrow encoding cache; prepared JSONL/manifests retained"
+    },
+    {
+      "path": "artifacts\\screening\\runs\\xlmr_adamw_cosine\\encoded_arrow\\generator\\default-eae13811c21c1b19\\0.0.0\\generator-train.arrow",
+      "bytes": 9783904,
+      "reason": "regenerable Arrow encoding cache; prepared JSONL/manifests retained"
+    },
+    {
+      "path": "artifacts\\screening\\runs\\xlmr_lr1e5_wd005\\encoded_arrow\\generator\\default-ad999f4e8e5a6500\\0.0.0\\dataset_info.json",
+      "bytes": 666,
+      "reason": "regenerable Arrow encoding cache; prepared JSONL/manifests retained"
+    },
+    {
+      "path": "artifacts\\screening\\runs\\xlmr_lr1e5_wd005\\encoded_arrow\\generator\\default-ad999f4e8e5a6500\\0.0.0\\generator-train.arrow",
+      "bytes": 9783904,
+      "reason": "regenerable Arrow encoding cache; prepared JSONL/manifests retained"
+    },
+    {
+      "path": "artifacts\\smoke\\prepared\\audit.jsonl",
+      "bytes": 7496,
+      "reason": "disposable smoke run, not a full experiment"
+    },
+    {
+      "path": "artifacts\\smoke\\prepared\\calibration.jsonl",
+      "bytes": 6803,
+      "reason": "disposable smoke run, not a full experiment"
+    },
+    {
+      "path": "artifacts\\smoke\\prepared\\development.jsonl",
+      "bytes": 7413,
+      "reason": "disposable smoke run, not a full experiment"
+    },
+    {
+      "path": "artifacts\\smoke\\prepared\\identity.json",
+      "bytes": 58,
+      "reason": "disposable smoke run, not a full experiment"
+    },
+    {
+      "path": "artifacts\\smoke\\prepared\\train.jsonl",
+      "bytes": 4248,
+      "reason": "disposable smoke run, not a full experiment"
+    },
+    {
+      "path": "artifacts\\smoke\\prepared\\train_ids.json",
+      "bytes": 21,
+      "reason": "disposable smoke run, not a full experiment"
+    },
+    {
+      "path": "predictions\\submissions\\smoke\\integration.csv",
+      "bytes": 3741,
+      "reason": "disposable smoke run, not a full experiment"
+    },
+    {
+      "path": "predictions\\submissions\\smoke\\integration_metadata.json",
+      "bytes": 191,
+      "reason": "disposable smoke run, not a full experiment"
+    },
+    {
+      "path": "predictions\\submissions\\smoke\\integration_spans.json",
+      "bytes": 34320,
+      "reason": "disposable smoke run, not a full experiment"
+    },
+    {
+      "path": "artifacts\\smoke\\tiny_bert\\config.json",
+      "bytes": 774,
+      "reason": "disposable smoke run, not a full experiment"
+    },
+    {
+      "path": "artifacts\\smoke\\tiny_bert\\model.safetensors",
+      "bytes": 69564,
+      "reason": "disposable smoke run, not a full experiment"
+    },
+    {
+      "path": "artifacts\\smoke\\tiny_bert\\special_tokens_map.json",
+      "bytes": 132,
+      "reason": "disposable smoke run, not a full experiment"
+    },
+    {
+      "path": "artifacts\\smoke\\tiny_bert\\tokenizer.json",
+      "bytes": 2808,
+      "reason": "disposable smoke run, not a full experiment"
+    },
+    {
+      "path": "artifacts\\smoke\\tiny_bert\\tokenizer_config.json",
+      "bytes": 1351,
+      "reason": "disposable smoke run, not a full experiment"
+    },
+    {
+      "path": "artifacts\\smoke\\tiny_bert\\vocab.txt",
+      "bytes": 57,
+      "reason": "disposable smoke run, not a full experiment"
+    },
+    {
+      "path": "artifacts\\smoke\\prepared\\arrow\\json\\default-950ec6f0df7682e5\\0.0.0\\fd36e719ef4622b68c8a653acedc0de994c84ff8d005b98b3a6dcf1978154481\\dataset_info.json",
+      "bytes": 648,
+      "reason": "disposable smoke run, not a full experiment"
+    },
+    {
+      "path": "artifacts\\smoke\\prepared\\arrow\\json\\default-950ec6f0df7682e5\\0.0.0\\fd36e719ef4622b68c8a653acedc0de994c84ff8d005b98b3a6dcf1978154481\\json-train.arrow",
+      "bytes": 4936,
+      "reason": "disposable smoke run, not a full experiment"
+    },
+    {
+      "path": "artifacts\\smoke\\runs\\integration\\alignment.json",
+      "bytes": 366,
+      "reason": "disposable smoke run, not a full experiment"
+    },
+    {
+      "path": "artifacts\\smoke\\runs\\integration\\audit.json",
+      "bytes": 549,
+      "reason": "disposable smoke run, not a full experiment"
+    },
+    {
+      "path": "artifacts\\smoke\\runs\\integration\\audit_errors.json",
+      "bytes": 2,
+      "reason": "disposable smoke run, not a full experiment"
+    },
+    {
+      "path": "artifacts\\smoke\\runs\\integration\\audit_error_summary.json",
+      "bytes": 252,
+      "reason": "disposable smoke run, not a full experiment"
+    },
+    {
+      "path": "artifacts\\smoke\\runs\\integration\\audit_review_200.csv",
+      "bytes": 2,
+      "reason": "disposable smoke run, not a full experiment"
+    },
+    {
+      "path": "artifacts\\smoke\\runs\\integration\\calibration_errors.json",
+      "bytes": 2,
+      "reason": "disposable smoke run, not a full experiment"
+    },
+    {
+      "path": "artifacts\\smoke\\runs\\integration\\calibration_error_summary.json",
+      "bytes": 252,
+      "reason": "disposable smoke run, not a full experiment"
+    },
+    {
+      "path": "artifacts\\smoke\\runs\\integration\\calibration_review_200.csv",
+      "bytes": 2,
+      "reason": "disposable smoke run, not a full experiment"
+    },
+    {
+      "path": "artifacts\\smoke\\runs\\integration\\config.json",
+      "bytes": 465,
+      "reason": "disposable smoke run, not a full experiment"
+    },
+    {
+      "path": "artifacts\\smoke\\runs\\integration\\decoder.json",
+      "bytes": 7907,
+      "reason": "disposable smoke run, not a full experiment"
+    },
+    {
+      "path": "artifacts\\smoke\\runs\\integration\\development_errors.json",
+      "bytes": 2,
+      "reason": "disposable smoke run, not a full experiment"
+    },
+    {
+      "path": "artifacts\\smoke\\runs\\integration\\development_error_summary.json",
+      "bytes": 252,
+      "reason": "disposable smoke run, not a full experiment"
+    },
+    {
+      "path": "artifacts\\smoke\\runs\\integration\\development_review_200.csv",
+      "bytes": 2,
+      "reason": "disposable smoke run, not a full experiment"
+    },
+    {
+      "path": "artifacts\\smoke\\runs\\integration\\gradient_flow.json",
+      "bytes": 546,
+      "reason": "disposable smoke run, not a full experiment"
+    },
+    {
+      "path": "artifacts\\smoke\\runs\\integration\\history.json",
+      "bytes": 550,
+      "reason": "disposable smoke run, not a full experiment"
+    },
+    {
+      "path": "artifacts\\smoke\\runs\\integration\\provenance.json",
+      "bytes": 1140,
+      "reason": "disposable smoke run, not a full experiment"
+    },
+    {
+      "path": "artifacts\\smoke\\runs\\integration\\result.json",
+      "bytes": 2375,
+      "reason": "disposable smoke run, not a full experiment"
+    },
+    {
+      "path": "artifacts\\smoke\\runs\\integration\\seen_locations.json",
+      "bytes": 217,
+      "reason": "disposable smoke run, not a full experiment"
+    },
+    {
+      "path": "artifacts\\smoke\\runs\\integration\\train_alignment.json",
+      "bytes": 93,
+      "reason": "disposable smoke run, not a full experiment"
+    },
+    {
+      "path": "artifacts\\smoke\\runs\\integration\\model\\config.json",
+      "bytes": 754,
+      "reason": "disposable smoke run, not a full experiment"
+    },
+    {
+      "path": "artifacts\\smoke\\runs\\integration\\model\\model.safetensors",
+      "bytes": 69564,
+      "reason": "disposable smoke run, not a full experiment"
+    },
+    {
+      "path": "artifacts\\smoke\\runs\\integration\\model\\special_tokens_map.json",
+      "bytes": 732,
+      "reason": "disposable smoke run, not a full experiment"
+    },
+    {
+      "path": "artifacts\\smoke\\runs\\integration\\model\\tokenizer.json",
+      "bytes": 2907,
+      "reason": "disposable smoke run, not a full experiment"
+    },
+    {
+      "path": "artifacts\\smoke\\runs\\integration\\model\\tokenizer_config.json",
+      "bytes": 1351,
+      "reason": "disposable smoke run, not a full experiment"
+    },
+    {
+      "path": "artifacts\\smoke\\runs\\integration\\model\\training_args.bin",
+      "bytes": 5905,
+      "reason": "disposable smoke run, not a full experiment"
+    },
+    {
+      "path": "artifacts\\smoke\\runs\\integration\\model\\vocab.txt",
+      "bytes": 57,
+      "reason": "disposable smoke run, not a full experiment"
+    },
+    {
+      "path": "artifacts\\smoke\\runs\\integration\\checkpoints\\checkpoint-1\\config.json",
+      "bytes": 754,
+      "reason": "disposable smoke run, not a full experiment"
+    },
+    {
+      "path": "artifacts\\smoke\\runs\\integration\\checkpoints\\checkpoint-1\\model.safetensors",
+      "bytes": 69564,
+      "reason": "disposable smoke run, not a full experiment"
+    },
+    {
+      "path": "artifacts\\smoke\\runs\\integration\\checkpoints\\checkpoint-1\\optimizer.pt",
+      "bytes": 152938,
+      "reason": "disposable smoke run, not a full experiment"
+    },
+    {
+      "path": "artifacts\\smoke\\runs\\integration\\checkpoints\\checkpoint-1\\rng_state.pth",
+      "bytes": 14645,
+      "reason": "disposable smoke run, not a full experiment"
+    },
+    {
+      "path": "artifacts\\smoke\\runs\\integration\\checkpoints\\checkpoint-1\\scheduler.pt",
+      "bytes": 1465,
+      "reason": "disposable smoke run, not a full experiment"
+    },
+    {
+      "path": "artifacts\\smoke\\runs\\integration\\checkpoints\\checkpoint-1\\special_tokens_map.json",
+      "bytes": 732,
+      "reason": "disposable smoke run, not a full experiment"
+    },
+    {
+      "path": "artifacts\\smoke\\runs\\integration\\checkpoints\\checkpoint-1\\tokenizer.json",
+      "bytes": 2907,
+      "reason": "disposable smoke run, not a full experiment"
+    },
+    {
+      "path": "artifacts\\smoke\\runs\\integration\\checkpoints\\checkpoint-1\\tokenizer_config.json",
+      "bytes": 1351,
+      "reason": "disposable smoke run, not a full experiment"
+    },
+    {
+      "path": "artifacts\\smoke\\runs\\integration\\checkpoints\\checkpoint-1\\trainer_state.json",
+      "bytes": 1435,
+      "reason": "disposable smoke run, not a full experiment"
+    },
+    {
+      "path": "artifacts\\smoke\\runs\\integration\\checkpoints\\checkpoint-1\\training_args.bin",
+      "bytes": 5905,
+      "reason": "disposable smoke run, not a full experiment"
+    },
+    {
+      "path": "artifacts\\smoke\\runs\\integration\\checkpoints\\checkpoint-1\\vocab.txt",
+      "bytes": 57,
+      "reason": "disposable smoke run, not a full experiment"
+    },
+    {
+      "path": "artifacts\\smoke\\runs\\integration\\encoded_arrow\\generator\\default-5d8558dfdf6c3f88\\0.0.0\\dataset_info.json",
+      "bytes": 739,
+      "reason": "disposable smoke run, not a full experiment"
+    },
+    {
+      "path": "artifacts\\smoke\\runs\\integration\\encoded_arrow\\generator\\default-5d8558dfdf6c3f88\\0.0.0\\generator-train.arrow",
+      "bytes": 6240,
+      "reason": "disposable smoke run, not a full experiment"
+    },
+    {
+      "path": "artifacts\\smoke\\runs\\integration\\wandb\\offline-run-20261126_194146-8g7rexoi\\run-8g7rexoi.wandb",
+      "bytes": 12806,
+      "reason": "disposable smoke run, not a full experiment"
+    },
+    {
+      "path": "artifacts\\smoke\\runs\\integration\\wandb\\offline-run-20261126_194146-8g7rexoi\\files\\output.log",
+      "bytes": 830,
+      "reason": "disposable smoke run, not a full experiment"
+    },
+    {
+      "path": "artifacts\\smoke\\runs\\integration\\wandb\\offline-run-20261126_194146-8g7rexoi\\files\\requirements.txt",
+      "bytes": 3359,
+      "reason": "disposable smoke run, not a full experiment"
+    },
+    {
+      "path": "artifacts\\smoke\\runs\\integration\\wandb\\offline-run-20261126_194146-8g7rexoi\\logs\\debug-internal.log",
+      "bytes": 1108,
+      "reason": "disposable smoke run, not a full experiment"
+    },
+    {
+      "path": "artifacts\\smoke\\runs\\integration\\wandb\\offline-run-20261126_194146-8g7rexoi\\logs\\debug.log",
+      "bytes": 8907,
+      "reason": "disposable smoke run, not a full experiment"
+    },
+    {
+      "path": "artifacts\\smoke_balanced\\prepared\\audit.jsonl",
+      "bytes": 9622,
+      "reason": "disposable smoke run, not a full experiment"
+    },
+    {
+      "path": "artifacts\\smoke_balanced\\prepared\\calibration.jsonl",
+      "bytes": 17521,
+      "reason": "disposable smoke run, not a full experiment"
+    },
+    {
+      "path": "artifacts\\smoke_balanced\\prepared\\development.jsonl",
+      "bytes": 11002,
+      "reason": "disposable smoke run, not a full experiment"
+    },
+    {
+      "path": "artifacts\\smoke_balanced\\prepared\\identity.json",
+      "bytes": 58,
+      "reason": "disposable smoke run, not a full experiment"
+    },
+    {
+      "path": "artifacts\\smoke_balanced\\prepared\\train.jsonl",
+      "bytes": 4373,
+      "reason": "disposable smoke run, not a full experiment"
+    },
+    {
+      "path": "artifacts\\smoke_balanced\\prepared\\train_ids.json",
+      "bytes": 21,
+      "reason": "disposable smoke run, not a full experiment"
+    },
+    {
+      "path": "artifacts\\smoke_balanced\\tiny_bert\\config.json",
+      "bytes": 774,
+      "reason": "disposable smoke run, not a full experiment"
+    },
+    {
+      "path": "artifacts\\smoke_balanced\\tiny_bert\\model.safetensors",
+      "bytes": 69564,
+      "reason": "disposable smoke run, not a full experiment"
+    },
+    {
+      "path": "artifacts\\smoke_balanced\\tiny_bert\\special_tokens_map.json",
+      "bytes": 132,
+      "reason": "disposable smoke run, not a full experiment"
+    },
+    {
+      "path": "artifacts\\smoke_balanced\\tiny_bert\\tokenizer.json",
+      "bytes": 2808,
+      "reason": "disposable smoke run, not a full experiment"
+    },
+    {
+      "path": "artifacts\\smoke_balanced\\tiny_bert\\tokenizer_config.json",
+      "bytes": 1351,
+      "reason": "disposable smoke run, not a full experiment"
+    },
+    {
+      "path": "artifacts\\smoke_balanced\\tiny_bert\\vocab.txt",
+      "bytes": 57,
+      "reason": "disposable smoke run, not a full experiment"
+    },
+    {
+      "path": "artifacts\\smoke_balanced\\prepared\\arrow\\json\\default-f927c5e653b4ff0c\\0.0.0\\fd36e719ef4622b68c8a653acedc0de994c84ff8d005b98b3a6dcf1978154481\\dataset_info.json",
+      "bytes": 648,
+      "reason": "disposable smoke run, not a full experiment"
+    },
+    {
+      "path": "artifacts\\smoke_balanced\\prepared\\arrow\\json\\default-f927c5e653b4ff0c\\0.0.0\\fd36e719ef4622b68c8a653acedc0de994c84ff8d005b98b3a6dcf1978154481\\json-train.arrow",
+      "bytes": 5080,
+      "reason": "disposable smoke run, not a full experiment"
+    },
+    {
+      "path": "artifacts\\smoke_balanced\\runs\\adafactor_integration\\alignment.json",
+      "bytes": 368,
+      "reason": "disposable smoke run, not a full experiment"
+    },
+    {
+      "path": "artifacts\\smoke_balanced\\runs\\adafactor_integration\\calibration_errors.json",
+      "bytes": 47586,
+      "reason": "disposable smoke run, not a full experiment"
+    },
+    {
+      "path": "artifacts\\smoke_balanced\\runs\\adafactor_integration\\calibration_error_summary.json",
+      "bytes": 258,
+      "reason": "disposable smoke run, not a full experiment"
+    },
+    {
+      "path": "artifacts\\smoke_balanced\\runs\\adafactor_integration\\calibration_review_200.csv",
+      "bytes": 31499,
+      "reason": "disposable smoke run, not a full experiment"
+    },
+    {
+      "path": "artifacts\\smoke_balanced\\runs\\adafactor_integration\\config.json",
+      "bytes": 491,
+      "reason": "disposable smoke run, not a full experiment"
+    },
+    {
+      "path": "artifacts\\smoke_balanced\\runs\\adafactor_integration\\decoder.json",
+      "bytes": 8871,
+      "reason": "disposable smoke run, not a full experiment"
+    },
+    {
+      "path": "artifacts\\smoke_balanced\\runs\\adafactor_integration\\development_errors.json",
+      "bytes": 28481,
+      "reason": "disposable smoke run, not a full experiment"
+    },
+    {
+      "path": "artifacts\\smoke_balanced\\runs\\adafactor_integration\\development_error_summary.json",
+      "bytes": 256,
+      "reason": "disposable smoke run, not a full experiment"
+    },
+    {
+      "path": "artifacts\\smoke_balanced\\runs\\adafactor_integration\\development_review_200.csv",
+      "bytes": 18648,
+      "reason": "disposable smoke run, not a full experiment"
+    },
+    {
+      "path": "artifacts\\smoke_balanced\\runs\\adafactor_integration\\gradient_flow.json",
+      "bytes": 545,
+      "reason": "disposable smoke run, not a full experiment"
+    },
+    {
+      "path": "artifacts\\smoke_balanced\\runs\\adafactor_integration\\history.json",
+      "bytes": 632,
+      "reason": "disposable smoke run, not a full experiment"
+    },
+    {
+      "path": "artifacts\\smoke_balanced\\runs\\adafactor_integration\\provenance.json",
+      "bytes": 1235,
+      "reason": "disposable smoke run, not a full experiment"
+    },
+    {
+      "path": "artifacts\\smoke_balanced\\runs\\adafactor_integration\\result.json",
+      "bytes": 2729,
+      "reason": "disposable smoke run, not a full experiment"
+    },
+    {
+      "path": "artifacts\\smoke_balanced\\runs\\adafactor_integration\\seen_locations.json",
+      "bytes": 244,
+      "reason": "disposable smoke run, not a full experiment"
+    },
+    {
+      "path": "artifacts\\smoke_balanced\\runs\\adafactor_integration\\train_alignment.json",
+      "bytes": 93,
+      "reason": "disposable smoke run, not a full experiment"
+    },
+    {
+      "path": "artifacts\\smoke_balanced\\runs\\checked_trainer\\alignment.json",
+      "bytes": 368,
+      "reason": "disposable smoke run, not a full experiment"
+    },
+    {
+      "path": "artifacts\\smoke_balanced\\runs\\checked_trainer\\calibration_errors.json",
+      "bytes": 47586,
+      "reason": "disposable smoke run, not a full experiment"
+    },
+    {
+      "path": "artifacts\\smoke_balanced\\runs\\checked_trainer\\calibration_error_summary.json",
+      "bytes": 258,
+      "reason": "disposable smoke run, not a full experiment"
+    },
+    {
+      "path": "artifacts\\smoke_balanced\\runs\\checked_trainer\\calibration_review_200.csv",
+      "bytes": 31499,
+      "reason": "disposable smoke run, not a full experiment"
+    },
+    {
+      "path": "artifacts\\smoke_balanced\\runs\\checked_trainer\\config.json",
+      "bytes": 487,
+      "reason": "disposable smoke run, not a full experiment"
+    },
+    {
+      "path": "artifacts\\smoke_balanced\\runs\\checked_trainer\\decoder.json",
+      "bytes": 8871,
+      "reason": "disposable smoke run, not a full experiment"
+    },
+    {
+      "path": "artifacts\\smoke_balanced\\runs\\checked_trainer\\development_errors.json",
+      "bytes": 28481,
+      "reason": "disposable smoke run, not a full experiment"
+    },
+    {
+      "path": "artifacts\\smoke_balanced\\runs\\checked_trainer\\development_error_summary.json",
+      "bytes": 256,
+      "reason": "disposable smoke run, not a full experiment"
+    },
+    {
+      "path": "artifacts\\smoke_balanced\\runs\\checked_trainer\\development_review_200.csv",
+      "bytes": 18648,
+      "reason": "disposable smoke run, not a full experiment"
+    },
+    {
+      "path": "artifacts\\smoke_balanced\\runs\\checked_trainer\\gradient_flow.json",
+      "bytes": 545,
+      "reason": "disposable smoke run, not a full experiment"
+    },
+    {
+      "path": "artifacts\\smoke_balanced\\runs\\checked_trainer\\history.json",
+      "bytes": 630,
+      "reason": "disposable smoke run, not a full experiment"
+    },
+    {
+      "path": "artifacts\\smoke_balanced\\runs\\checked_trainer\\provenance.json",
+      "bytes": 1235,
+      "reason": "disposable smoke run, not a full experiment"
+    },
+    {
+      "path": "artifacts\\smoke_balanced\\runs\\checked_trainer\\result.json",
+      "bytes": 2701,
+      "reason": "disposable smoke run, not a full experiment"
+    },
+    {
+      "path": "artifacts\\smoke_balanced\\runs\\checked_trainer\\seen_locations.json",
+      "bytes": 244,
+      "reason": "disposable smoke run, not a full experiment"
+    },
+    {
+      "path": "artifacts\\smoke_balanced\\runs\\checked_trainer\\train_alignment.json",
+      "bytes": 93,
+      "reason": "disposable smoke run, not a full experiment"
+    },
+    {
+      "path": "artifacts\\smoke_balanced\\runs\\adafactor_integration\\model\\config.json",
+      "bytes": 754,
+      "reason": "disposable smoke run, not a full experiment"
+    },
+    {
+      "path": "artifacts\\smoke_balanced\\runs\\adafactor_integration\\model\\model.safetensors",
+      "bytes": 69564,
+      "reason": "disposable smoke run, not a full experiment"
+    },
+    {
+      "path": "artifacts\\smoke_balanced\\runs\\adafactor_integration\\model\\special_tokens_map.json",
+      "bytes": 732,
+      "reason": "disposable smoke run, not a full experiment"
+    },
+    {
+      "path": "artifacts\\smoke_balanced\\runs\\adafactor_integration\\model\\tokenizer.json",
+      "bytes": 2907,
+      "reason": "disposable smoke run, not a full experiment"
+    },
+    {
+      "path": "artifacts\\smoke_balanced\\runs\\adafactor_integration\\model\\tokenizer_config.json",
+      "bytes": 1351,
+      "reason": "disposable smoke run, not a full experiment"
+    },
+    {
+      "path": "artifacts\\smoke_balanced\\runs\\adafactor_integration\\model\\training_args.bin",
+      "bytes": 5969,
+      "reason": "disposable smoke run, not a full experiment"
+    },
+    {
+      "path": "artifacts\\smoke_balanced\\runs\\adafactor_integration\\model\\vocab.txt",
+      "bytes": 57,
+      "reason": "disposable smoke run, not a full experiment"
+    },
+    {
+      "path": "artifacts\\smoke_balanced\\runs\\adafactor_integration\\checkpoints\\checkpoint-1\\config.json",
+      "bytes": 754,
+      "reason": "disposable smoke run, not a full experiment"
+    },
+    {
+      "path": "artifacts\\smoke_balanced\\runs\\adafactor_integration\\checkpoints\\checkpoint-1\\model.safetensors",
+      "bytes": 69564,
+      "reason": "disposable smoke run, not a full experiment"
+    },
+    {
+      "path": "artifacts\\smoke_balanced\\runs\\adafactor_integration\\checkpoints\\checkpoint-1\\optimizer.pt",
+      "bytes": 20023,
+      "reason": "disposable smoke run, not a full experiment"
+    },
+    {
+      "path": "artifacts\\smoke_balanced\\runs\\adafactor_integration\\checkpoints\\checkpoint-1\\rng_state.pth",
+      "bytes": 14645,
+      "reason": "disposable smoke run, not a full experiment"
+    },
+    {
+      "path": "artifacts\\smoke_balanced\\runs\\adafactor_integration\\checkpoints\\checkpoint-1\\scheduler.pt",
+      "bytes": 1465,
+      "reason": "disposable smoke run, not a full experiment"
+    },
+    {
+      "path": "artifacts\\smoke_balanced\\runs\\adafactor_integration\\checkpoints\\checkpoint-1\\special_tokens_map.json",
+      "bytes": 732,
+      "reason": "disposable smoke run, not a full experiment"
+    },
+    {
+      "path": "artifacts\\smoke_balanced\\runs\\adafactor_integration\\checkpoints\\checkpoint-1\\tokenizer.json",
+      "bytes": 2907,
+      "reason": "disposable smoke run, not a full experiment"
+    },
+    {
+      "path": "artifacts\\smoke_balanced\\runs\\adafactor_integration\\checkpoints\\checkpoint-1\\tokenizer_config.json",
+      "bytes": 1351,
+      "reason": "disposable smoke run, not a full experiment"
+    },
+    {
+      "path": "artifacts\\smoke_balanced\\runs\\adafactor_integration\\checkpoints\\checkpoint-1\\trainer_state.json",
+      "bytes": 1553,
+      "reason": "disposable smoke run, not a full experiment"
+    },
+    {
+      "path": "artifacts\\smoke_balanced\\runs\\adafactor_integration\\checkpoints\\checkpoint-1\\training_args.bin",
+      "bytes": 5969,
+      "reason": "disposable smoke run, not a full experiment"
+    },
+    {
+      "path": "artifacts\\smoke_balanced\\runs\\adafactor_integration\\checkpoints\\checkpoint-1\\vocab.txt",
+      "bytes": 57,
+      "reason": "disposable smoke run, not a full experiment"
+    },
+    {
+      "path": "artifacts\\smoke_balanced\\runs\\adafactor_integration\\encoded_arrow\\generator\\default-d6cfcb13c445a23a\\0.0.0\\dataset_info.json",
+      "bytes": 739,
+      "reason": "disposable smoke run, not a full experiment"
+    },
+    {
+      "path": "artifacts\\smoke_balanced\\runs\\adafactor_integration\\encoded_arrow\\generator\\default-d6cfcb13c445a23a\\0.0.0\\generator-train.arrow",
+      "bytes": 6424,
+      "reason": "disposable smoke run, not a full experiment"
+    },
+    {
+      "path": "artifacts\\smoke_balanced\\runs\\adafactor_integration\\wandb\\offline-run-20261126_194537-iizrbwfw\\run-iizrbwfw.wandb",
+      "bytes": 13315,
+      "reason": "disposable smoke run, not a full experiment"
+    },
+    {
+      "path": "artifacts\\smoke_balanced\\runs\\adafactor_integration\\wandb\\offline-run-20261126_194537-iizrbwfw\\files\\output.log",
+      "bytes": 994,
+      "reason": "disposable smoke run, not a full experiment"
+    },
+    {
+      "path": "artifacts\\smoke_balanced\\runs\\adafactor_integration\\wandb\\offline-run-20261126_194537-iizrbwfw\\files\\requirements.txt",
+      "bytes": 3359,
+      "reason": "disposable smoke run, not a full experiment"
+    },
+    {
+      "path": "artifacts\\smoke_balanced\\runs\\adafactor_integration\\wandb\\offline-run-20261126_194537-iizrbwfw\\logs\\debug-internal.log",
+      "bytes": 1108,
+      "reason": "disposable smoke run, not a full experiment"
+    },
+    {
+      "path": "artifacts\\smoke_balanced\\runs\\adafactor_integration\\wandb\\offline-run-20261126_194537-iizrbwfw\\logs\\debug.log",
+      "bytes": 9000,
+      "reason": "disposable smoke run, not a full experiment"
+    },
+    {
+      "path": "artifacts\\smoke_balanced\\runs\\checked_trainer\\model\\config.json",
+      "bytes": 754,
+      "reason": "disposable smoke run, not a full experiment"
+    },
+    {
+      "path": "artifacts\\smoke_balanced\\runs\\checked_trainer\\model\\model.safetensors",
+      "bytes": 69564,
+      "reason": "disposable smoke run, not a full experiment"
+    },
+    {
+      "path": "artifacts\\smoke_balanced\\runs\\checked_trainer\\model\\special_tokens_map.json",
+      "bytes": 732,
+      "reason": "disposable smoke run, not a full experiment"
+    },
+    {
+      "path": "artifacts\\smoke_balanced\\runs\\checked_trainer\\model\\tokenizer.json",
+      "bytes": 2907,
+      "reason": "disposable smoke run, not a full experiment"
+    },
+    {
+      "path": "artifacts\\smoke_balanced\\runs\\checked_trainer\\model\\tokenizer_config.json",
+      "bytes": 1351,
+      "reason": "disposable smoke run, not a full experiment"
+    },
+    {
+      "path": "artifacts\\smoke_balanced\\runs\\checked_trainer\\model\\training_args.bin",
+      "bytes": 5969,
+      "reason": "disposable smoke run, not a full experiment"
+    },
+    {
+      "path": "artifacts\\smoke_balanced\\runs\\checked_trainer\\model\\vocab.txt",
+      "bytes": 57,
+      "reason": "disposable smoke run, not a full experiment"
+    },
+    {
+      "path": "artifacts\\smoke_balanced\\runs\\checked_trainer\\checkpoints\\checkpoint-1\\config.json",
+      "bytes": 754,
+      "reason": "disposable smoke run, not a full experiment"
+    },
+    {
+      "path": "artifacts\\smoke_balanced\\runs\\checked_trainer\\checkpoints\\checkpoint-1\\model.safetensors",
+      "bytes": 69564,
+      "reason": "disposable smoke run, not a full experiment"
+    },
+    {
+      "path": "artifacts\\smoke_balanced\\runs\\checked_trainer\\checkpoints\\checkpoint-1\\optimizer.pt",
+      "bytes": 152938,
+      "reason": "disposable smoke run, not a full experiment"
+    },
+    {
+      "path": "artifacts\\smoke_balanced\\runs\\checked_trainer\\checkpoints\\checkpoint-1\\rng_state.pth",
+      "bytes": 14645,
+      "reason": "disposable smoke run, not a full experiment"
+    },
+    {
+      "path": "artifacts\\smoke_balanced\\runs\\checked_trainer\\checkpoints\\checkpoint-1\\scheduler.pt",
+      "bytes": 1465,
+      "reason": "disposable smoke run, not a full experiment"
+    },
+    {
+      "path": "artifacts\\smoke_balanced\\runs\\checked_trainer\\checkpoints\\checkpoint-1\\special_tokens_map.json",
+      "bytes": 732,
+      "reason": "disposable smoke run, not a full experiment"
+    },
+    {
+      "path": "artifacts\\smoke_balanced\\runs\\checked_trainer\\checkpoints\\checkpoint-1\\tokenizer.json",
+      "bytes": 2907,
+      "reason": "disposable smoke run, not a full experiment"
+    },
+    {
+      "path": "artifacts\\smoke_balanced\\runs\\checked_trainer\\checkpoints\\checkpoint-1\\tokenizer_config.json",
+      "bytes": 1351,
+      "reason": "disposable smoke run, not a full experiment"
+    },
+    {
+      "path": "artifacts\\smoke_balanced\\runs\\checked_trainer\\checkpoints\\checkpoint-1\\trainer_state.json",
+      "bytes": 1546,
+      "reason": "disposable smoke run, not a full experiment"
+    },
+    {
+      "path": "artifacts\\smoke_balanced\\runs\\checked_trainer\\checkpoints\\checkpoint-1\\training_args.bin",
+      "bytes": 5969,
+      "reason": "disposable smoke run, not a full experiment"
+    },
+    {
+      "path": "artifacts\\smoke_balanced\\runs\\checked_trainer\\checkpoints\\checkpoint-1\\vocab.txt",
+      "bytes": 57,
+      "reason": "disposable smoke run, not a full experiment"
+    },
+    {
+      "path": "artifacts\\smoke_balanced\\runs\\checked_trainer\\encoded_arrow\\generator\\default-b93578f04a627983\\0.0.0\\dataset_info.json",
+      "bytes": 739,
+      "reason": "disposable smoke run, not a full experiment"
+    },
+    {
+      "path": "artifacts\\smoke_balanced\\runs\\checked_trainer\\encoded_arrow\\generator\\default-b93578f04a627983\\0.0.0\\generator-train.arrow",
+      "bytes": 6424,
+      "reason": "disposable smoke run, not a full experiment"
+    },
+    {
+      "path": "artifacts\\smoke_balanced\\runs\\checked_trainer\\wandb\\offline-run-20261126_194716-avalsf0j\\run-avalsf0j.wandb",
+      "bytes": 13253,
+      "reason": "disposable smoke run, not a full experiment"
+    },
+    {
+      "path": "artifacts\\smoke_balanced\\runs\\checked_trainer\\wandb\\offline-run-20261126_194716-avalsf0j\\files\\output.log",
+      "bytes": 990,
+      "reason": "disposable smoke run, not a full experiment"
+    },
+    {
+      "path": "artifacts\\smoke_balanced\\runs\\checked_trainer\\wandb\\offline-run-20261126_194716-avalsf0j\\files\\requirements.txt",
+      "bytes": 3359,
+      "reason": "disposable smoke run, not a full experiment"
+    },
+    {
+      "path": "artifacts\\smoke_balanced\\runs\\checked_trainer\\wandb\\offline-run-20261126_194716-avalsf0j\\logs\\debug-internal.log",
+      "bytes": 1108,
+      "reason": "disposable smoke run, not a full experiment"
+    },
+    {
+      "path": "artifacts\\smoke_balanced\\runs\\checked_trainer\\wandb\\offline-run-20261126_194716-avalsf0j\\logs\\debug.log",
+      "bytes": 8972,
+      "reason": "disposable smoke run, not a full experiment"
+    },
+    {
+      "path": "experiments\\requirements.txt",
+      "bytes": 207,
+      "reason": "dependencies consolidated in README and CLI requirements command"
+    },
+    {
+      "path": "artifacts\\analysis\\alternative_metric_correlations.csv",
+      "bytes": 6289,
+      "reason": "superseded by current 13-model analysis and plot"
+    },
+    {
+      "path": "artifacts\\analysis\\alternative_metric_correlations.json",
+      "bytes": 15596,
+      "reason": "superseded by current 13-model analysis and plot"
+    },
+    {
+      "path": "artifacts\\analysis\\leaderboard_correlation.csv",
+      "bytes": 953,
+      "reason": "superseded by current 13-model analysis and plot"
+    },
+    {
+      "path": "artifacts\\analysis\\leaderboard_correlation.json",
+      "bytes": 3297,
+      "reason": "superseded by current 13-model analysis and plot"
+    },
+    {
+      "path": "figures\\artifacts\\analysis\\leaderboard_correlation.png",
+      "bytes": 108153,
+      "reason": "superseded by current 13-model analysis and plot"
+    },
+    {
+      "path": "artifacts\\analysis\\metric_selection_9_models.csv",
+      "bytes": 23164,
+      "reason": "superseded by current 13-model analysis and plot"
+    },
+    {
+      "path": "artifacts\\analysis\\metric_selection_9_models.json",
+      "bytes": 61770,
+      "reason": "superseded by current 13-model analysis and plot"
+    },
+    {
+      "path": "figures\\artifacts\\analysis\\metric_selection_9_models.png",
+      "bytes": 121207,
+      "reason": "superseded by current 13-model analysis and plot"
+    },
+    {
+      "path": "figures\\artifacts\\analysis\\leaderboard_metric_audit_all\\correlations.png",
+      "bytes": 127934,
+      "reason": "superseded by current 13-model analysis and plot"
+    },
+    {
+      "path": "models\\__pycache__\\a4_experiments.cpython-312.pyc",
+      "bytes": 92971,
+      "reason": "validation bytecode cache"
+    },
+    {
+      "path": "models\\__pycache__\\a4_pipeline.cpython-312.pyc",
+      "bytes": 106478,
+      "reason": "validation bytecode cache"
+    }
+  ],
+  "post_cleanup_tests_passed": 23,
+  "verified_prediction_models": 16,
+  "preserved_trained_model_and_checkpoint_files": 159,
+  "archive_manifest_verified": true,
+  "central_png_files": 45,
+  "final_verified_utc": "2026-11-29T15:30:39.109064+00:00"
+}

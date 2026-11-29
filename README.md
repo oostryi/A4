@@ -4,19 +4,25 @@ Named Entity Recognition for the Kaggle competition `kse-ua-location-extraction-
 
 ## Project layout
 
-The maintained implementation and documentation are consolidated into three files:
+The maintained code is organized into six logical modules and one experiment entry point within that set:
 
 | File | Responsibility |
 |---|---|
-| `models/a4_pipeline.py` | Data loading, grouped validation, original-character offsets, BIO windows, published metric, decoders, tokenizer adapters, HF encoder training, GLiNER/LoRA training, checkpoint helpers. |
-| `models/a4_experiments.py` | Direct CLI for training, batch benchmarking, same-geometry checkpoint resume, predictions/exports, verified Kaggle uploads and core metric correlations. |
-| `README.md` | Data, methods, commands, measured results, limitations and handover. |
+| `models/data.py` | Dataset I/O, frozen splits, tokenizer routing, original Unicode offsets, BIO windows and GLiNER training examples. |
+| `models/metrics.py` | Published normalization, TP/FP/FN, entity/span metrics, decoding, calibration and masked document loss. |
+| `models/training.py` | Encoder and GLiNER/LoRA training, shared Trainer settings, resume validation, batch benchmarks and GPU serialization. |
+| `models/predictions.py` | Saved-model inference, overlap merging, ensemble exports, integrity checks and explicit Kaggle uploads. |
+| `models/tracking.py` | History/gradient callbacks, GLiNER checkpoint selection, figures and local/Public correlations. |
+| `models/run.py` | Argument parsing, command dispatch and sequential job queues. |
+| `README.md` | Data, methods, commands, results and limitations. |
 
-The two Python files contain **796 lines in total** (including blank lines), with direct functions/classes and ordinary imports. There are no embedded source dictionaries, dynamic module loaders or compressed code. Historical Colab orchestration, dataset builders, candidate probes and expanded metric-search scripts are preserved in the provenance snapshots, not loaded by the active CLI. All existing prepared datasets, results and predictions remain available. The previous two-file version is in `artifacts/reorganization/before_800_line_refactor.json`.
+`models/__init__.py` is only the package initializer. The modules use ordinary explicit imports with no embedded source dictionaries or dynamic loaders. `data.py` and `metrics.py` form the shared foundation; inference uses those helpers, tracking adds diagnostics, and training assembles the components. `run.py` selects actions without implementing model logic.
+
+Historical Colab orchestration, dataset builders, candidate probes and expanded metric-search scripts remain in provenance snapshots. All prepared data, weights, predictions and measured results are preserved. The previous two readable files are backed up in `artifacts/reorganization/before_module_split.json`.
 
 ```text
 A4/
-  models/                    two maintained Python files
+  models/                    six logical modules plus package initializer
   figures/                   plots; manifest.json maps previous locations
   data/                      original split manifests and adversarial input tables
   artifacts/                 prepared datasets, complete runs, weights, histories, reports
@@ -38,8 +44,8 @@ A4/
 Use the existing CUDA-enabled PyTorch environment rather than replacing its torch build. The successful local runs used PyTorch 2.11.0+cu130, Transformers 4.57.6 and BF16 on an RTX 5070 Ti Laptop GPU. Hugging Face Trainer and PyTorch are used; PyTorch Lightning is not used. W&B logs are offline unless explicitly configured otherwise.
 
 ```powershell
-python models/a4_experiments.py --help
-python models/a4_experiments.py verify-exports
+python models/run.py --help
+python models/run.py verify-exports
 ```
 
 Encoder dependencies: Transformers 4.57.6, Accelerate, datasets, sentencepiece, protobuf, numpy, pandas, scipy, scikit-learn, matplotlib, wandb and Kaggle API. GLiNER additionally needs `gliner` and `peft`; use the separate recorded GLiNER environment when available. Credentials are not bundled.
@@ -101,31 +107,31 @@ Run commands from A4. Use a new run name for a new configuration. The following 
 
 ```powershell
 # Encode/train with the existing 50k data. A cached pretrained path can replace the model ID.
-python models/a4_experiments.py encoder train --output artifacts/expanded_50k_from_24k --raw-data D:/A3/A3/data --model FacebookAI/xlm-roberta-large --name xlmr_large_new --epochs 3 --batch-size 1 --accumulation 16 --optimizer adamw_torch_fused --scheduler cosine
+python models/run.py encoder train --output artifacts/expanded_50k_from_24k --raw-data D:/A3/A3/data --model FacebookAI/xlm-roberta-large --name xlmr_large_new --epochs 3 --batch-size 1 --accumulation 16 --optimizer adamw_torch_fused --scheduler cosine
 
 # Benchmark a disposable model instance; all benchmark updates are discarded.
-python models/a4_experiments.py benchmark --output artifacts/expanded_50k_from_24k --model FacebookAI/xlm-roberta-large
+python models/run.py benchmark --output artifacts/expanded_50k_from_24k --model FacebookAI/xlm-roberta-large
 
 # Resume with the original geometry and recipe. Trainer checkpoint retention still applies.
-python models/a4_experiments.py encoder train --output artifacts/expanded_50k_from_24k --name xlmr_large_adamw_cosine_50k --model FacebookAI/xlm-roberta-large --resume artifacts/expanded_50k_from_24k/runs/xlmr_large_adamw_cosine_50k/checkpoints/checkpoint-404 --batch-size 1 --accumulation 16 --scheduler cosine
+python models/run.py encoder train --output artifacts/expanded_50k_from_24k --name xlmr_large_adamw_cosine_50k --model FacebookAI/xlm-roberta-large --resume artifacts/expanded_50k_from_24k/runs/xlmr_large_adamw_cosine_50k/checkpoints/checkpoint-404 --batch-size 1 --accumulation 16 --scheduler cosine
 
 # GLiNER LoRA, using the original 24k prepared split and recorded cached assets.
-python models/a4_experiments.py gliner --output artifacts/gliner_training --model knowledgator/gliner-x-large --name gliner_xlarge_new --batch-size 4 --accumulation 4
+python models/run.py gliner --output artifacts/gliner_training --model knowledgator/gliner-x-large --name gliner_xlarge_new --batch-size 4 --accumulation 4
 
 # Generate verified local/test exports; the submission command copies the CSV to predictions/submissions/<phase>/.
-python models/a4_experiments.py encoder submission --output artifacts/expanded_50k_from_24k --raw-data D:/A3/A3/data --name modern_liberta_50k_expanded_local --batch-size 1
+python models/run.py encoder submission --output artifacts/expanded_50k_from_24k --raw-data D:/A3/A3/data --name modern_liberta_50k_expanded_local --batch-size 1
 
 # Explicit single-model upload; this requires Kaggle credentials and consumes an entry.
-python models/a4_experiments.py submit --output artifacts/expanded_50k_from_24k --raw-data D:/A3/A3/data --name modern_liberta_50k_expanded_local --allow-upload
+python models/run.py submit --output artifacts/expanded_50k_from_24k --raw-data D:/A3/A3/data --name modern_liberta_50k_expanded_local --allow-upload
 
 # CPU verification and updated local/Public analysis; no new Kaggle submissions.
-python models/a4_experiments.py verify-exports
-python models/a4_experiments.py metrics
+python models/run.py verify-exports
+python models/run.py metrics
 ```
 
 `export --output <phase> --name <run>` creates predictions for a completed encoder or GLiNER run. Existing verified exports cannot be overwritten. `encoder submission` is an alias for this full export. The submit command checks IDs, schema, file hash and prior receipt before uploading. Reusing an existing name with changed predictions is rejected. A `STOP_AND_SAVE` file in a running encoder's run directory requests a checkpoint and clean pause at an optimizer boundary.
 
-For a sequential queue, create a JSON array of objects with an `args` list, then run `python models/a4_experiments.py queue --manifest path/to/jobs.json`. Each child is a separate process so its RAM and GPU allocations are released at exit. The queue accepts only encoder/GLiNER training and batch benchmarks.
+For a sequential queue, create a JSON array of objects with an `args` list, then run `python models/run.py queue --manifest path/to/jobs.json`. Each child is a separate process so its RAM and GPU allocations are released at exit. The queue accepts only encoder/GLiNER training and batch benchmarks.
 
 ## Verified Public results
 
@@ -187,4 +193,8 @@ Historical recorded absolute paths in receipts/configs remain as provenance; `pa
 
 AI assistance was used for implementation, experiments, debugging and documentation. Reported results are supported by saved histories and Kaggle receipts; incomplete Colab experiments are not counted as completed models.
 
-The compact refactor is checked by 12 regression/integration tests, including a real Trainer weight update, saved-model inference and cached GLiNER score reproduction. All 16 existing exports also pass independent offset/probability/metric checks. Verification receipts are in `artifacts/reorganization/compact_regression.json` and `compact_exports_verification.json`.
+The readable implementation passes 16 checks: the 12 existing regression/integration checks plus AST equivalence of scientific functions, identical HF training arguments, resume validation and GLiNER checkpoint selection. These include a real Trainer weight update, saved-model inference and cached GLiNER score reproduction. All 16 existing exports also pass independent offset/probability/metric checks. Verification receipts are in `artifacts/reorganization/compact_regression.json` and `compact_exports_verification.json`.
+
+Shared run setup, checkpoint compatibility checks, training arguments, split evaluation and shared-text loading are factored into named helpers. GLiNER checkpoint monitoring is a separate callback class. Public CLI commands and saved prediction schemas are preserved. Readability verification is recorded in `artifacts/reorganization/readability_tests.json` and `readability_refactor_receipt.json`.
+
+The module split preserves all existing function/class bodies apart from explicit import qualification. Sixteen regression/integration checks cover BIO alignment, loss weighting, scoring, Trainer updates, saved-model inference, checkpoint selection and equivalent Trainer arguments. All 16 exported models are independently rechecked. The split verification receipt is `artifacts/reorganization/module_split_receipt.json`. Both `python models/run.py --help` and `python -m models.run --help` are supported.

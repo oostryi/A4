@@ -1,0 +1,191 @@
+[
+  {
+    "ref": 59109332,
+    "file_name": "gliner_multi_lora_24k.csv",
+    "description": "receipt verified",
+    "status": "SubmissionStatus.COMPLETE",
+    "public_score": "0.60237",
+    "analysis_class": "single_model_with_verified_local_metrics",
+    "included_in_model_correlation": true
+  },
+  {
+    "ref": 59108563,
+    "file_name": "gliner_xlarge_lora_24k.csv",
+    "description": "A4 exp2 gliner_xlarge_lora_24k sha=c31070cf2dd8",
+    "status": "SubmissionStatus.COMPLETE",
+    "public_score": "0.64962",
+    "analysis_class": "single_model_with_verified_local_metrics",
+    "included_in_model_correlation": true
+  },
+  {
+    "ref": 59107968,
+    "file_name": "liberta_v2_adamw_linear_50k.csv",
+    "description": "A4 exp2 liberta_v2_adamw_linear_50k sha=644b11a5393d",
+    "status": "SubmissionStatus.COMPLETE",
+    "public_score": "0.60843",
+    "analysis_class": "single_model_with_verified_local_metrics",
+    "included_in_model_correlation": true
+  },
+  {
+    "ref": 59105687,
+    "file_name": "empty_all_477.csv",
+    "description": "A4 empty all 477 sha=dc4df7e1e8c5",
+    "status": "SubmissionStatus.COMPLETE",
+    "public_score": "0.00000",
+    "analysis_class": "empty_control",
+    "included_in_model_correlation": false
+  },
+  {
+    "ref": 59105530,
+    "file_name": "modern_liberta_50k_expanded_local.csv",
+    "description": "A4 exp2 modern_liberta_50k_expanded_local sha=4668e56cc449",
+    "status": "SubmissionStatus.COMPLETE",
+    "public_score": "0.62709",
+    "analysis_class": "single_model_with_verified_local_metrics",
+    "included_in_model_correlation": true
+  },
+  {
+    "ref": 59068101,
+    "file_name": "B_plus_mmbert_base_24k_balanced.csv",
+    "description": "",
+    "status": "SubmissionStatus.COMPLETE",
+    "public_score": "0.63407",
+    "analysis_class": "ensemble_no_matching_local_predictions_found",
+    "included_in_model_correlation": false
+  },
+  {
+    "ref": 59065356,
+    "file_name": "C_confidence_0.35.csv",
+    "description": "",
+    "status": "SubmissionStatus.COMPLETE",
+    "public_score": "0.63142",
+    "analysis_class": "ensemble_no_matching_local_predictions_found",
+    "included_in_model_correlation": false
+  },
+  {
+    "ref": 59065319,
+    "file_name": "A_prob_bio_0.65.csv",
+    "description": "",
+    "status": "SubmissionStatus.COMPLETE",
+    "public_score": "0.58757",
+    "analysis_class": "ensemble_no_matching_local_predictions_found",
+    "included_in_model_correlation": false
+  },
+  {
+    "ref": 59065287,
+    "file_name": "diverse_bio_majority.csv",
+    "description": "",
+    "status": "SubmissionStatus.COMPLETE",
+    "public_score": "0.61176",
+    "analysis_class": "ensemble_no_matching_local_predictions_found",
+    "included_in_model_correlation": false
+  },
+  {
+    "ref": 59065214,
+    "file_name": "B_repeat.csv",
+    "description": "",
+    "status": "SubmissionStatus.COMPLETE",
+    "public_score": "0.64427",
+    "analysis_class": "ensemble_no_matching_local_predictions_found",
+    "included_in_model_correlation": false
+  },
+  {
+    "ref": 59065175,
+    "file_name": "diverse_mixed_confidence_0.35.csv",
+    "description": "",
+    "status": "SubmissionStatus.COMPLETE",
+    "public_score": "0.61494",
+    "analysis_class": "ensemble_no_matching_local_predictions_found",
+    "included_in_model_correlation": false
+  },
+  {
+    "ref": 59020549,
+    "file_name": "xlmr_large_adamw_cosine_24k.csv",
+    "description": "A4 exp2 xlmr_large_adamw_cosine_24k sha=e9a959e3bd5f",
+    "status": "SubmissionStatus.COMPLETE",
+    "public_score": "0.63540",
+    "analysis_class": "single_model_with_verified_local_metrics",
+    "included_in_model_correlation": true
+  },
+  {
+    "ref": 59020525,
+    "file_name": "modern_liberta_adamw_linear_24k.csv",
+    "description": "A4 exp2 modern_liberta_adamw_linear_24k sha=318000ec428b",
+    "status": "SubmissionStatus.COMPLETE",
+    "public_score": "0.64253",
+    "analysis_class": "single_model_with_verified_local_metrics",
+    "included_in_model_correlation": true
+  },
+  {
+    "ref": 59020502,
+    "file_name": "liberta_v2_adamw_linear_24k.csv",
+    "description": "A4 exp2 liberta_v2_adamw_linear_24k sha=fe8933c0fa4a",
+    "status": "SubmissionStatus.COMPLETE",
+    "public_score": "0.61828",
+    "analysis_class": "single_model_with_verified_local_metrics",
+    "included_in_model_correlation": true
+  },
+  {
+    "ref": 58967644,
+    "file_name": "xlmr_paired_baseline.csv",
+    "description": "A4 exp2 xlmr_paired_baseline sha=cabc43f4e225",
+    "status": "SubmissionStatus.COMPLETE",
+    "public_score": "0.60148",
+    "analysis_class": "single_model_with_verified_local_metrics",
+    "included_in_model_correlation": true
+  },
+  {
+    "ref": 58966887,
+    "file_name": "mmbert_base_24k.csv",
+    "description": "A4 exp2 mmbert_base_24k sha=186bd1a2f551",
+    "status": "SubmissionStatus.COMPLETE",
+    "public_score": "0.60322",
+    "analysis_class": "single_model_with_verified_local_metrics",
+    "included_in_model_correlation": true
+  },
+  {
+    "ref": 58965318,
+    "file_name": "xlmr_ua93_ru07.csv",
+    "description": "A4 exp2 xlmr_ua93_ru07 sha=339655d482d4",
+    "status": "SubmissionStatus.COMPLETE",
+    "public_score": "0.57784",
+    "analysis_class": "single_model_with_verified_local_metrics",
+    "included_in_model_correlation": true
+  },
+  {
+    "ref": 58964560,
+    "file_name": "xlmr_ua_only.csv",
+    "description": "A4 exp2 xlmr_ua_only sha=a6769f6f5f18",
+    "status": "SubmissionStatus.COMPLETE",
+    "public_score": "0.59216",
+    "analysis_class": "single_model_with_verified_local_metrics",
+    "included_in_model_correlation": true
+  },
+  {
+    "ref": 58962343,
+    "file_name": "xlmr_adamw_cosine.csv",
+    "description": "A4 exp2 xlmr_adamw_cosine sha=dc51747c42b5",
+    "status": "SubmissionStatus.COMPLETE",
+    "public_score": "0.62790",
+    "analysis_class": "single_model_with_verified_local_metrics",
+    "included_in_model_correlation": true
+  },
+  {
+    "ref": 58959872,
+    "file_name": "xlmr_adamw_linear.csv",
+    "description": "A4 XLM-R base; 24k UA/RU; 3 epochs; calibration threshold 0.8; BIO; single model",
+    "status": "SubmissionStatus.COMPLETE",
+    "public_score": "0.62008",
+    "analysis_class": "single_model_with_verified_local_metrics",
+    "included_in_model_correlation": true
+  },
+  {
+    "ref": 58281463,
+    "file_name": "S3_vote2_fasttext_ngrams_greedy_AB_t090.csv",
+    "description": "",
+    "status": "SubmissionStatus.COMPLETE",
+    "public_score": "0.54809",
+    "analysis_class": "A3_ensemble_different_validation_not_pooled",
+    "included_in_model_correlation": false
+  }
+]

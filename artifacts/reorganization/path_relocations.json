@@ -1,0 +1,7 @@
+{
+  "experiments/artifacts": "artifacts",
+  "experiments/analysis": "artifacts/analysis",
+  "ensemble_exports": "predictions/ensemble",
+  "experiments/leaderboard.csv": "artifacts/leaderboard.csv",
+  "artifacts/<phase>/submissions": "predictions/submissions/<phase>"
+}

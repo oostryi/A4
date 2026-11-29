@@ -1,0 +1,9 @@
+{
+  "created_utc": "2026-11-29T15:02:01.230299+00:00",
+  "candidate": "development.slice_ua.recall",
+  "direction": "lower associated with higher Public, diagnostic only",
+  "selected_retrospectively_on_n": 12,
+  "not_valid_for_optimizing_predictions": true,
+  "next_unobserved_run": "xlmr_large_cosine_50k_fresh_optimized",
+  "forbidden": "Do not choose thresholds by maximizing 1-recall; no Public score prediction guarantee"
+}

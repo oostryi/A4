@@ -1,0 +1,35 @@
+{
+  "conclusion": "The available data checks do not explain the collapse to ~1% F1. The successful 24k checkpoint generalizes to non-overlapping texts in both 100k pools.",
+  "caveats": [
+    "Inference probes contain 500 deterministic source-pool texts each, not independent Telegram test data.",
+    "The 24k checkpoint and the new checkpoints are different trained models; the probe does not identify a specific cause of training failure.",
+    "Saved decoder results and fixed BIO threshold 0.5 results are both reported; no retuning was performed.",
+    "Tokenization statistics use all 24k texts and 6k samples from each 100k pool; annotation quality is not manually verified."
+  ],
+  "training_differences": {
+    "successful": {
+      "gpu": "RTX 5070 Ti Laptop",
+      "torch": "2.11.0+cu130",
+      "precision": "BF16 configured on supported GPU",
+      "microbatch": 1,
+      "accumulation": 16,
+      "length_grouping": false,
+      "warmup": "10% of 4503 total updates"
+    },
+    "colab_100k": {
+      "gpu": "Tesla T4",
+      "torch": "2.14.1+cu130",
+      "precision": "FP16 configured on T4",
+      "microbatch": 4,
+      "accumulation": 4,
+      "length_grouping": true,
+      "warmup_steps": 500
+    }
+  },
+  "next_diagnostics": [
+    "Check current-checkpoint BIO confusion and decoded predictions on its own training examples and development.",
+    "Reproduce the successful 24k recipe in the same environment before attributing the failure to training-set size.",
+    "Check precision and optimizer updates using a small memorization test; compare FP32/BF16/FP16 only where supported."
+  ],
+  "audit_evaluated": false
+}

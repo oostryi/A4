@@ -1,0 +1,7 @@
+UPDATED METRIC AUDIT
+13 verified trained single-model submissions, 106 local metrics, 7 architecture families.
+Latest added model: GLiNER multi-v2.1 LoRA, Public F1 0.60237.
+Best positive retrospective rank correlation: calibration.slice_ru.precision, rho=0.467033; max-stat permutation reference p=0.859107.
+Inverse Ukrainian development recall: rho=0.686813, pair ordering 63/78. This is weaker than the earlier 12-model finding after adding GLiNER multi. It is not a valid quality objective: all-empty predictions maximize inverse recall but score zero on Kaggle. Related experiments, post-hoc candidate/sign selection, and decoder/epoch tuning prevent a reliable prospective guarantee.
+No reliable local surrogate for Public improvement has been established. Use a frozen independently annotated target-domain validation set for future model selection. Do not optimize thresholds against Public scores or evaluate audit repeatedly.
+Full results: report.json, robustness.json, metric_ranking.csv, models_and_metrics.csv, model_comparison.csv. Complete submission inventory: all_submissions.csv.

@@ -1,0 +1,22 @@
+ref,file_name,description,status,public_score,analysis_class,included_in_model_correlation
+59109332,gliner_multi_lora_24k.csv,receipt verified,SubmissionStatus.COMPLETE,0.60237,single_model_with_verified_local_metrics,True
+59108563,gliner_xlarge_lora_24k.csv,A4 exp2 gliner_xlarge_lora_24k sha=c31070cf2dd8,SubmissionStatus.COMPLETE,0.64962,single_model_with_verified_local_metrics,True
+59107968,liberta_v2_adamw_linear_50k.csv,A4 exp2 liberta_v2_adamw_linear_50k sha=644b11a5393d,SubmissionStatus.COMPLETE,0.60843,single_model_with_verified_local_metrics,True
+59105687,empty_all_477.csv,A4 empty all 477 sha=dc4df7e1e8c5,SubmissionStatus.COMPLETE,0.00000,empty_control,False
+59105530,modern_liberta_50k_expanded_local.csv,A4 exp2 modern_liberta_50k_expanded_local sha=4668e56cc449,SubmissionStatus.COMPLETE,0.62709,single_model_with_verified_local_metrics,True
+59068101,B_plus_mmbert_base_24k_balanced.csv,,SubmissionStatus.COMPLETE,0.63407,ensemble_no_matching_local_predictions_found,False
+59065356,C_confidence_0.35.csv,,SubmissionStatus.COMPLETE,0.63142,ensemble_no_matching_local_predictions_found,False
+59065319,A_prob_bio_0.65.csv,,SubmissionStatus.COMPLETE,0.58757,ensemble_no_matching_local_predictions_found,False
+59065287,diverse_bio_majority.csv,,SubmissionStatus.COMPLETE,0.61176,ensemble_no_matching_local_predictions_found,False
+59065214,B_repeat.csv,,SubmissionStatus.COMPLETE,0.64427,ensemble_no_matching_local_predictions_found,False
+59065175,diverse_mixed_confidence_0.35.csv,,SubmissionStatus.COMPLETE,0.61494,ensemble_no_matching_local_predictions_found,False
+59020549,xlmr_large_adamw_cosine_24k.csv,A4 exp2 xlmr_large_adamw_cosine_24k sha=e9a959e3bd5f,SubmissionStatus.COMPLETE,0.63540,single_model_with_verified_local_metrics,True
+59020525,modern_liberta_adamw_linear_24k.csv,A4 exp2 modern_liberta_adamw_linear_24k sha=318000ec428b,SubmissionStatus.COMPLETE,0.64253,single_model_with_verified_local_metrics,True
+59020502,liberta_v2_adamw_linear_24k.csv,A4 exp2 liberta_v2_adamw_linear_24k sha=fe8933c0fa4a,SubmissionStatus.COMPLETE,0.61828,single_model_with_verified_local_metrics,True
+58967644,xlmr_paired_baseline.csv,A4 exp2 xlmr_paired_baseline sha=cabc43f4e225,SubmissionStatus.COMPLETE,0.60148,single_model_with_verified_local_metrics,True
+58966887,mmbert_base_24k.csv,A4 exp2 mmbert_base_24k sha=186bd1a2f551,SubmissionStatus.COMPLETE,0.60322,single_model_with_verified_local_metrics,True
+58965318,xlmr_ua93_ru07.csv,A4 exp2 xlmr_ua93_ru07 sha=339655d482d4,SubmissionStatus.COMPLETE,0.57784,single_model_with_verified_local_metrics,True
+58964560,xlmr_ua_only.csv,A4 exp2 xlmr_ua_only sha=a6769f6f5f18,SubmissionStatus.COMPLETE,0.59216,single_model_with_verified_local_metrics,True
+58962343,xlmr_adamw_cosine.csv,A4 exp2 xlmr_adamw_cosine sha=dc51747c42b5,SubmissionStatus.COMPLETE,0.62790,single_model_with_verified_local_metrics,True
+58959872,xlmr_adamw_linear.csv,A4 XLM-R base; 24k UA/RU; 3 epochs; calibration threshold 0.8; BIO; single model,SubmissionStatus.COMPLETE,0.62008,single_model_with_verified_local_metrics,True
+58281463,S3_vote2_fasttext_ngrams_greedy_AB_t090.csv,,SubmissionStatus.COMPLETE,0.54809,A3_ensemble_different_validation_not_pooled,False
