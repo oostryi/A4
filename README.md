@@ -66,6 +66,19 @@ Key EDA findings from the original notebook:
 
 The supplied normalizer is intentionally reproduced literally, including its unusual punctuation-regex behavior. It lowercases and removes digits and some characters; distinct strings can collapse to the same normalized value. Changing it would change the metric being compared with the competition.
 
+### Additional tokenizer comparison
+
+We used 20,000 Ukrainian sentences, 142 Russian validation posts as a proxy for the unavailable Russian corpus, and all 477 test posts.
+
+| Tokenizer | UA pieces/word | RU proxy pieces/word | Test pieces/word | Test unknown tokens | UA gold spans cut |
+|---|---:|---:|---:|---:|---:|
+| XLM-R | 1.880 | 1.864 | 1.972 | 0.258% | 0.459% |
+| ModernLiBERTa / LiBERTa-v2 | 1.468 | 2.804 | 1.759 | 0.000% | 0.311% |
+| mmBERT | 2.344 | 2.039 | 2.502 | 0.000% | 0.355% |
+| GLiNER-x-large / mT5 | 2.301 | 2.143 | 2.331 | 0.093% | 0.592% |
+
+ModernLiBERTa uses the fewest pieces per word on Ukrainian and test text. GLiNER's row measures its mT5 tokenizer, not its inference chunk budget.
+
 ## Validation and datasets
 
 The original 2,563 held-out texts are frozen and grouped into:
@@ -184,6 +197,37 @@ Use a frozen independently annotated target-domain validation set for future mod
 - No audit labels, credentials or model weights are included in prediction delivery archives.
 
 Run `verify-exports` to reproduce normalized and exact-span local metrics from these exports. `predictions/ensemble_predictions.zip` is the single refreshed delivery archive.
+
+## Ensembling
+
+We compared span voting, confidence fusion and character-aligned BIO probability averaging using the same validation splits. We did not train a stacking model. See [ensemble.ipynb](experiments/ensemble.ipynb) for the implementation and [experiment history](artifacts/analysis/ensemble_history.csv) for all recorded configurations. Blank Public scores indicate runs with no recorded submission score.
+
+| Ensemble | Development F1 | Calibration F1 | Kaggle Public F1 |
+|---|---:|---:|---:|
+| Top 3 majority + Telegram footer filter | 0.86502 | 0.86881 | **0.67706** |
+| GLiNER anchor + Group B rescue | 0.82456 | 0.84110 | 0.66273 |
+| Top 3 majority | 0.86502 | 0.86881 | 0.66057 |
+| Group B repeated vote | 0.88087 | 0.87862 | 0.64427 |
+| Group B + mmBERT balanced vote | 0.89016 | 0.88324 | 0.63407 |
+| Group C confidence fusion | 0.88889 | 0.88350 | 0.63142 |
+| Diverse mixed confidence | 0.88966 | 0.88996 | 0.61494 |
+| Diverse BIO majority | 0.89623 | 0.88714 | 0.61176 |
+| Group A BIO averaging | 0.88947 | 0.88048 | 0.58757 |
+
+The final ensemble combines GLiNER-x-large LoRA, ModernLiBERTa 24k and XLM-R-large cosine. It accepts entities supported by at least two models, retains agreed repeated mentions and applies Telegram footer filtering. Public F1 improved from 0.64962 (best single model) to **0.67706**, above the 0.64918 benchmark. Calibration exact-span F1 is 0.86138.
+
+For the 13 individual models, calibration F1 had Pearson correlation −0.112 and Spearman correlation −0.396 with Public F1. Across nine submitted ensembles, calibration F1 had Pearson correlation −0.653 and Spearman correlation −0.787 with Public F1. The team used Public scores to select the final ensemble, so 0.67706 is a post-selection result, not an independent estimate. Exact-backbone AV and the reserved Audit evaluation remain pending.
+
+To reproduce the ensemble, use the team's Python environment with Jupyter and the 16 delivered prediction exports. From the repository root:
+
+```bash
+export A4_ENSEMBLE_EXPORTS=/path/to/A4_ensemble_exports
+export A4_ENSEMBLE_OUTPUT=/path/to/local_results
+export WANDB_MODE=offline
+python -m unittest experiments.test_ensemble
+```
+
+Run `experiments/ensemble.ipynb` with the same environment. It produces five CSVs, metrics and plots. The 44 unit tests passed, and all five CSVs matched the original files byte-for-byte. Experiment tracking uses the [team W&B project](https://forge.coreweave.com/wandb/osstryi-kyiv-school-of-economics/ai301-a4-2026?nw=nwuserdtkach); online synchronization is pending.
 
 ## Cleanup and provenance
 
