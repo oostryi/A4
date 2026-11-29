@@ -14,3 +14,16 @@ Module4 copy/
 # Local A4 experiment artifacts
 experiments/artifacts/
 wandb/
+
+# Reorganized local A4 artifacts
+artifacts/*
+!artifacts/leaderboard.csv
+!artifacts/analysis/
+!artifacts/reorganization/
+artifacts/reorganization/*
+!artifacts/reorganization/cleanup_receipt.json
+!artifacts/reorganization/source_manifest.json
+!artifacts/reorganization/path_relocations.json
+!artifacts/reorganization/protected_after.json
+predictions/
+*.zip

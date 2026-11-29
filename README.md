@@ -1,239 +1,190 @@
-# A4 — Transformers for location extraction
+# A4: multilingual location extraction
 
-Kaggle in-class competition `kse-ua-location-extraction-2026`: extract the location names (LOC) from Ukrainian and Russian Telegram posts.
+Named Entity Recognition for the Kaggle competition `kse-ua-location-extraction-2026`. The task is to extract location names from Ukrainian, Russian and mixed-language posts. Results below are measured runs, not claims about which architecture is universally best.
 
-> This README currently covers **EDA, metric analysis and validation**. The model, ensembling and final-results sections are added by the team later. AI-usage disclosure: *to be added.*
+## Project layout
 
-| File | What it holds |
+The maintained implementation and documentation are consolidated into three files:
+
+| File | Responsibility |
 |---|---|
-| `eda_and_split.ipynb` | EDA, tokenizer checks, data quality, validation set, split files. Runs top to bottom in ~2.5 min on CPU. |
-| `adversarial_validation/` | Adversarial validation on Colab GPU: one notebook per round (1–3), same code, with saved outputs. |
-| `data/split/` | `train_rows.csv`, `val_testlike.csv`: the split every model must use. |
-| `data/av/` | AV inputs (`roundN.csv`) and out-of-fold scores (`av_scores_roundN.csv`). |
-| `figures/` | Figures used in this README. |
-| `DECISIONS.md` | One line per component: what / why / result. |
+| `models/a4_pipeline.py` | Data loading, grouped validation, original-character offsets, BIO windows, published metric, decoders, tokenizer adapters, HF encoder training, GLiNER/LoRA training, checkpoint helpers. |
+| `models/a4_experiments.py` | Direct CLI for training, batch benchmarking, same-geometry checkpoint resume, predictions/exports, verified Kaggle uploads and core metric correlations. |
+| `README.md` | Data, methods, commands, measured results, limitations and handover. |
 
----
+The two Python files contain **796 lines in total** (including blank lines), with direct functions/classes and ordinary imports. There are no embedded source dictionaries, dynamic module loaders or compressed code. Historical Colab orchestration, dataset builders, candidate probes and expanded metric-search scripts are preserved in the provenance snapshots, not loaded by the active CLI. All existing prepared datasets, results and predictions remain available. The previous two-file version is in `artifacts/reorganization/before_800_line_refactor.json`.
 
-## 1. Data
-
-| File | Rows | Content |
-|---|---:|---|
-| `uk_geo_dataset.csv` | 1,010,000 | Ukrainian news sentences; LOC/ORG/PER as character spans `[(start, end)]`; `is_valid` flag (10,000 rows) |
-| `ru_geo_dataset.csv` | 8,028,840 | Russian news sentences in 739,190 articles (`doc_id`, `sent_id` = order in article); same span format |
-| `test.csv` | 477 | Telegram posts, no labels |
-
-- No missing values in any column.
-- Only LOC is the target. The 26 organiser-labelled `labeling_sample` rows are too few for decisions and are not used.
-- **We use every 10th RU article** (`doc_id % 10 == 0`: 74k articles, 800k sentences). The full file doesn't fit in 8 GB RAM, and this sample is already close to UA's size.
-
-## 2. EDA: what matters for the models
-
-### 2.1 Training doesn't look like test
-
-| | UA sentences | RU sentences | RU articles | test |
-|---|---:|---:|---:|---:|
-| median length (chars) | 91 | 110 | 1226 | 264 |
-| 90th pct length (chars) | 170 | 196 | 1959 | 850 |
-| % with line breaks | 0 | 0 | 0 | 85 |
-| % with emoji | 0 | 0 | 0.1 | 62 |
-| % with link or @handle | 0 | 0.1 | 0.6 | 7.3 |
-| % Russian | 0 | 82* | 99.7 | 6.9 |
-| % with ≥1 location | 23 | 31 | 89 | – |
-| locations per text | 0.3 | 0.5 | 5.0 | – |
-
-<sup>*The Russian rule (Russian-only letters ы э ъ ё, no Ukrainian-only і ї є ґ) misses short sentences without such letters.</sup>
-
-![Text length distributions](figures/text_lengths.png)
-
-- Training is single news sentences; test is multi-line Telegram posts with emoji and channel signatures. A test post is **2–4 sentences long**, between one sentence and one RU article.
-- The target is sparse: 77% of UA sentences have no location, so a model must learn to output nothing.
-
-### 2.2 Tokenizers: which encoders can read this data
-
-Measured on 20k UA sentences, 20k RU sentences and all test posts.
-
-| Tokenizer | pieces/word UA | pieces/word RU | test posts > 512 tokens | % unknown tokens (test) | % LOC spans cut inside a token (UA) |
-|---|---:|---:|---:|---:|---:|
-| **XLM-R** | 1.88 | 1.83 | 1.7% | 0.26 | 0.46 |
-| **ukr-roberta** | **1.47** | 2.46 | 0.8% | 0 | 0.43 |
-| **mDeBERTa-v3** | 2.30 | 2.15 | 2.1% | 0.55 | 0.59 |
-| mBERT | 2.34 | 2.17 | 2.5% | 1.97 | 0.25 |
-| ruRoberta | 2.63 | 1.54 | 4.4% | 0 | 0.33 |
-| EuroBERT | 2.34 | 2.35 | 2.7% | 0 | 1.47 |
-
-- **Keep:**
-  - XLM-R: best on both languages.
-  - ukr-roberta: best on Ukrainian, keeps line breaks, chops Russian.
-  - mDeBERTa: usable after replacing `\xa0` and `№`, its most common unknown tokens.
-- **Drop:**
-  - mBERT: a word glued to an emoji (`❗️Кількість`) and the apostrophe `’` become `[UNK]`, so whole words are lost.
-  - ruRoberta: chops Ukrainian.
-  - EuroBERT: cuts 3× more location spans than the others.
-- **No chunking needed:** only 8 test posts exceed 512 XLM-R tokens.
-- **Label alignment loses <0.6% of spans** for the kept tokenizers.
-- **XLM-R and mDeBERTa drop `\n`**, so a model can't see line structure. Spans can still be cut at line ends after prediction, using offsets.
-
-### 2.3 Data quality
-
-| Check | Result | Action |
-|---|---|---|
-| UA texts in both `is_valid=0` and `is_valid=1` | 52 | removed by the leak rule in the split |
-| Training text equal to a test post | 0 | – |
-| RU sentence in more than one article | 7.7k texts, mostly boilerplate ("Об этом сообщает РИА Новости.") | copies of validation sentences removed from training (332 rows) |
-| Same text, different labels | UA 11 / 2,508 repeated texts; RU 186 / 8,642 | ignored (<0.02% of rows) |
-| Span starts or ends mid-word | UA 0.44%, RU 0.21% | ignored: label errors ("Гонконга одра") or missing spaces in RU text ("Москвав") |
-| Type word (область/район/вулиця) inside the span | UA 96–100%, RU 97–100% | none: same convention, RU can be mixed into training |
-
-Both files are **silver labels** (automatic, not hand-made): the same sentence appears with and without "Харківської області".
-
-## 3. Metric analysis
-
-**Definition.** For each text, gold and predicted location strings are normalised and turned into sets. TP, FP and FN are counted per text and summed over all texts; the score is micro-F1 = 2TP / (2TP + FP + FN). It is F1 over **unique place names per text**, not over mentions or character spans.
-
-**The normaliser has a bug.** The published code uses `r"[{re.escape(string.punctuation)}]"`, a raw string, not an f-string. So it removes the literal characters of that expression (`. ( ) { }` and the Latin letters `r e s c a p t i n g u o`) instead of all punctuation. Then it removes digits and one-letter words, collapses spaces and lowercases. Checked with A3's `metrics.py`, which reproduces the published code:
-
-| Gold | Prediction | F1 | Why |
-|---|---|---:|---|
-| `Київ` | `київ` | 1 | case ignored |
-| `Київ`, `Київ` | `Київ` | 1 | repeats count once |
-| `Київ` | `м. Київ` | 1 | `.` and the one-letter word `м` removed |
-| `вул. Миру 12` | `вул. Миру 99` | 1 | digits removed: different buildings match |
-| `Paris` | `Cairo` | 1 | both lose all Latin letters in the bug's set and become empty |
-| `Київ` | `Київ!` | 0 | `!` is not removed |
-| `ТЦ Аркадія` | `ТЦ Аркадія 📍` | 0 | emoji kept |
-| `Київ` | `Києві` | 0 | inflected forms are different names |
-| `Біла Церква` | `Церква` | 0 | no partial credit |
-| no locations | no locations | 1 | empty vs empty counts as perfect |
-
-**Strengths**
-- It balances spurious places (precision) and missed places (recall).
-- Ignoring true negatives avoids the high score a model would get by predicting "no location" on a sparse target.
-- A per-text set fits the real use case, "which places does this post mention".
-- It is cheap and reproducible.
-
-**Weaknesses and edge cases**
-- **Strict boundaries:**
-  - No partial credit: a trailing comma, emoji or extra word turns a correct place into one FP plus one FN.
-  - Inflections count as different names.
-  - Removing digits merges different addresses.
-  - The regex bug lets unrelated Latin names match.
-- **Weighting:** micro averaging gives entity-dense texts more weight.
-- **Set matching** hides which occurrence was found and ignores character offsets.
-- **Not tied to probabilities:** the score depends on a threshold and says nothing about calibration.
-
-**Complementary metrics**
-- precision and recall reported separately, with TP/FP/FN
-- exact character-span F1, which checks every mention and both boundaries
-- macro per-text F1, where each post weighs the same
-- the share of location-free posts where the model still predicted something
-- F1 on locations seen vs unseen in training
-
-**Proposed alternative metric**
-- Same micro-F1 over per-text sets, with a *conservative* normaliser: Unicode NFC, case folding and whitespace collapse only. Digits, punctuation and one-letter words are kept.
-- This fixes the regex bug and the merged addresses while keeping the submission format. The trade-off is more sensitivity to stray punctuation.
-- If the format could include offsets, exact character-span F1 would be the better primary metric.
-
-## 4. Validation strategy
-
-### 4.1 Motivation
-
-- **A3 showed the given split doesn't predict the leaderboard.** Its RNNs scored ~0.80 locally but 0.46–0.55 on Kaggle, because `is_valid` is the same single-sentence news as training.
-- **Time and group factors:** there are no timestamps, so no time split is possible. RU sentences of one article are kept together (group = `doc_id`), and exact duplicate texts are kept on one side.
-- **The goal** is a validation set that looks like test, so that CV moves with the leaderboard.
-
-### 4.2 Adversarial validation (AV)
-
-**How AV works**
-- A classifier learns "is this text from test (1) or not (0)?" on 477 test posts and 477 other texts.
-- Every text gets an out-of-fold score from a 5-fold split: train on 4 folds, score the 5th.
-- ROC-AUC 0.5 means the sets can't be told apart; 1.0 means they're completely different.
-
-**Models:** XLM-R base and ukr-roberta, the main candidate encoders, as the assignment asks: "with the same model as the main task". Trained with the lecture defaults (AdamW, encoder LR 1e-5, head LR 1e-3, linear warmup, 3 epochs, max 256 tokens) on Colab.
-
-| Round | Compared with test | XLM-R AUC | ukr-roberta AUC | "emoji or line break" alone |
-|---|---|---:|---:|---:|
-| 1 | random training sentences (93% UA, 7% RU) | 0.989 | 0.997 | 0.958 |
-| 2 | validation v1: random `is_valid` sentences glued into test-like posts | 0.980 | 0.977 | 0.579 |
-| 3 | **validation v2: test-like content, glued the same way** | **0.934** | 0.963 | 0.575 |
-
-**What each round taught us**
-- **Round 1:** format alone (emoji or line break) separates test with AUC 0.958. On the 40 test posts with neither, XLM-R still reaches 0.908, so content differs too.
-- **Round 2:** fixing the format closed the format gap (0.958 → 0.579), but the models barely moved, so **content** is the main difference. Test is recent local Kyiv news (shelters, shelling, Kyiv City Council); training is older general news.
-- **Round 3:** choosing test-like content brought XLM-R down to 0.934.
-
-### 4.3 How the validation set is built
-
-**Gluing (v1 and v2)**
-1. Each post copies the length of a random test post. Sentences are added while at least half of the next one fits.
-2. Sentences are joined by a blank line, as in 80% of test posts.
-3. 28% of posts start with an emoji taken from the starts of test posts.
-4. ~7% of posts are Russian, made of the opening sentences of one RU article.
-5. Location spans are shifted to their new positions. A check confirms every location string is unchanged.
-
-**Content selection (v2)** uses the course's AV model (Module 1, Validation 4.3): TF-IDF + logistic regression.
-- **Training:** 1,579 test lines vs 21,500 training sentences. Lines rather than whole posts, so it learns words, not format.
-- **Quality:** 5-fold ROC-AUC 0.84.
-- **Most test-like words:** києві, столиці, вул, київради, кмда, укриття, ракет, 2022, 2023.
-- **Most training-like words:** заявив, нагадаємо, президента, 2018.
-- **Picking:** it scored all ~1M UA sentences, and the 10,000 most test-like became validation. It also picked the most test-like RU articles, scored by their first 3 sentences.
-
-**Result:** `val_testlike.csv`, 2,563 posts (2,384 UA, 179 RU).
-- Median length 253 chars (test 264); 6.4% Russian (test 6.9%).
-- Top locations: Києві, Києва, Київ, Київщині.
-
-**Split** (`train_rows.csv`)
-- Everything else: 999,999 UA rows and 798,713 RU rows.
-- Any row whose text equals a validation sentence is removed, and no RU article is on both sides.
-- All checks pass after reloading the files: 0 shared texts, 0 shared articles, 0 broken spans.
-
-### 4.4 Failed or revised attempts
-
-| Attempt | Problem | Fix |
-|---|---|---|
-| Fill posts until the target length is passed | Posts too long (median 331 vs 264) | add a sentence only if at least half of it fits |
-| Validation v1: random `is_valid` sentences | Format matched, content didn't (AUC 0.980) | v2 content selection |
-| v2 first try: top 10k sentences by selector score | Location names are the selector's strongest words, so 80% of posts had a location (3.6 per post vs 1.3) and F1 would be distorted | pick separately among sentences with and without locations, keeping the corpus's 23% / 77% mix: 55% of posts, 1.8 per post |
-| RU articles scored by the mean of all sentences | One-line "articles" ("Business Week") won by chance | score the first 3 sentences, only articles with ≥3 sentences |
-
-### 4.5 Expected correlation with the leaderboard
-
-**Why CV should track LB better than A3's split**
-- the same format, lengths and language mix as test
-- test-like topics and places (Kyiv)
-- multi-sentence inputs, so the threshold and span merging are tuned on posts, not sentences
-
-**Why CV will still be higher than LB (AUC 0.934, not 0.5)**
-- **Coherence:** glued sentences don't tell one story, and AV's least test-like validation posts are exactly these jumbles.
-- **Telegram-only content is missing from the corpus:** community posts (a lost cat, volunteer classes), channel signatures and hashtags, war news after 2022.
-- **RU validation is about Russia,** while test's Russian posts are about Kyiv. There are too few Russian test lines (~100) for the selector to learn Russian test-like words.
-- **Labels differ:** validation labels are silver labels of the training kind, while test is labelled by the organisers. A3 found their conventions differ, e.g. country names are 31% of training LOC but 0 of 32 organiser strings.
-- **Test is small:** 477 posts, so 0.01 of public F1 is about 7 strings and small LB differences are noise.
-
-**Check after the first submissions:** do CV and LB rise and fall together? The course (Module 1, Validation 3.6) values this *correlation of gains* over equal values.
-
-| Experiment | CV (`val_testlike`) | Public LB |
-|---|---:|---:|
-| *(filled in by the team)* | | |
-
-### 4.6 Possible improvements
-
-- Glue sentences that belong together, e.g. TF-IDF nearest neighbours, to close the coherence gap.
-- Pick RU articles about Ukraine for the Russian part.
-
----
-
-## Reproducing
-
-```bash
-python3.12 -m venv .venv
-.venv/bin/pip install pandas scikit-learn matplotlib jupyter transformers sentencepiece protobuf
-# data/: uk_geo_dataset.csv, ru_geo_dataset.csv, test.csv from the Kaggle competition
-.venv/bin/jupyter nbconvert --to notebook --execute eda_and_split.ipynb
+```text
+A4/
+  models/                    two maintained Python files
+  figures/                   plots; manifest.json maps previous locations
+  data/                      original split manifests and adversarial input tables
+  artifacts/                 prepared datasets, complete runs, weights, histories, reports
+    analysis/                measured dataset and leaderboard analyses
+    reorganization/          exact cleanup plan, original sources/docs, integrity receipts
+    leaderboard.csv          verified single-model Public/local pairs
+  predictions/
+    ensemble/                complete predictions for 16 models and shared texts
+    submissions/<phase>/     exact submitted CSVs, metadata and Kaggle receipts
+  adversarial_validation/    preserved byte-for-byte, including notebooks and outputs
+  colab/                     historical notebooks; original self-contained packages retained
+  eda_and_split.ipynb        original EDA/split notebook, preserved
 ```
 
-AV runs on Colab (T4/L4): open any notebook in `adversarial_validation/`, set `ROUND = N`, upload `data/av/roundN.csv` (if the upload dialog fails, use the Files panel on the left), Run all.
+`adversarial_validation/` was not changed, moved or cleaned. Its before/after SHA-256 inventories are recorded under `artifacts/reorganization/`. Colab notebooks are historical self-contained workflows; they are not three additional maintained training entry points. Their packages under `artifacts/colab_package/` remain available.
 
-## AI usage
+## Environment
 
-*To be added.*
+Use the existing CUDA-enabled PyTorch environment rather than replacing its torch build. The successful local runs used PyTorch 2.11.0+cu130, Transformers 4.57.6 and BF16 on an RTX 5070 Ti Laptop GPU. Hugging Face Trainer and PyTorch are used; PyTorch Lightning is not used. W&B logs are offline unless explicitly configured otherwise.
+
+```powershell
+python models/a4_experiments.py --help
+python models/a4_experiments.py verify-exports
+```
+
+Encoder dependencies: Transformers 4.57.6, Accelerate, datasets, sentencepiece, protobuf, numpy, pandas, scipy, scikit-learn, matplotlib, wandb and Kaggle API. GLiNER additionally needs `gliner` and `peft`; use the separate recorded GLiNER environment when available. Credentials are not bundled.
+
+## Data and EDA
+
+The source files contain 1,010,000 Ukrainian sentences, 8,028,840 Russian sentences grouped by `doc_id`, and 477 unlabelled Kaggle test posts. The project uses the existing Russian document sample and leak-filtered split manifest, giving a training pool of **1,798,712 rows**: 999,999 UA and 798,713 RU. These are pool sizes, not the number of texts with LOC annotations.
+
+Only LOC spans are targets. Empty annotations are legitimate negative examples and are different from unlabelled Kaggle texts. Gold labels use Python Unicode character offsets `[start,end)`; offsets are not byte positions. Model vocabulary/tokenizer construction never uses validation labels.
+
+Key EDA findings from the original notebook:
+
+- Training starts as single news sentences; Kaggle contains longer Telegram-like posts. Median lengths: approximately 91 characters for UA sentences, 110 for RU sentences and 264 for test posts.
+- About 85% of test posts contain line breaks and 62% contain emoji, unlike the original sentences. Synthetic multi-line validation reduces but does not remove this shift.
+- Locations are sparse: roughly 23% of UA sentences are LOC-positive. A low token loss can therefore coexist with poor entity recall.
+- Duplicate texts, conflicting annotations and tokenizer/span incompatibilities were inspected. Duplicate and document grouping must be respected when sampling or splitting.
+- Tokenizer comparisons cover XLM-R, Ukrainian RoBERTa, mDeBERTa and other candidate encoders. The maintained pipeline uses overlapping windows even though only a minority of test posts exceed 512 pieces.
+
+The supplied normalizer is intentionally reproduced literally, including its unusual punctuation-regex behavior. It lowercases and removes digits and some characters; distinct strings can collapse to the same normalized value. Changing it would change the metric being compared with the competition.
+
+## Validation and datasets
+
+The original 2,563 held-out texts are frozen and grouped into:
+
+| Part | Texts | Purpose |
+|---|---:|---|
+| Development | 1,536 | Select checkpoint/epoch. |
+| Calibration | 513 | Select confidence threshold and entity-merging rule. |
+| Audit | 514 | Reserved final check; not used for repeated tuning or model selection. |
+| Kaggle test | 477 | Inference only; no labels. |
+
+`data/split/train_rows.csv` and `data/split/val_testlike.csv` are the original manifests. Prepared variants have their own `identity.json`, `train_ids.json` and `validation_partition.json`. The 100k/4k/2k/4k split discussed earlier belongs to A3, not this A4 validation layout.
+
+Important training variants:
+
+| Variant | Contents / outcome |
+|---|---|
+| Original mixed 24k | 6,274 LOC-positive texts, 9,203 LOC mentions; 10,657 Russian texts. Used for most comparable encoder and GLiNER experiments. |
+| Expanded 50k | All original 24k unchanged plus 26k new texts; 27,798 UA / 22,202 RU; 13,070 positive texts and 20,403 mentions. Added rows have no canonical overlap with validation. |
+| Earlier mixed 100k | 93k UA / 7k RU; 23,602 positives and 34,728 mentions. |
+| UA 90k/10k | 90k positive UA texts plus 10k empty UA texts; a different training distribution, not a larger version of the mixed 24k recipe. |
+| Positive subset | 23,602 positive plus 2,360 empty texts; retained for reproduction. |
+
+The 50k expansion matched language, positive/negative and length strata and increased training-name diversity. It improved some local metrics but did not improve the measured Public scores of ModernLiBERTa or LiBERTa-v2. More rows are not evidence of better target-domain performance.
+
+## Models and training
+
+Encoders include XLM-R-base/large, mDeBERTa-v3-base, Ukrainian RoBERTa, mmBERT-base/small, LiBERTa-large-v2 and ModernLiBERTa-large. A three-class token head predicts `O`, `B-LOC`, `I-LOC`. Padding/special tokens use ignore index -100; overlap tokens are supervised once and inference probabilities are averaged across windows. Default windows are 256 tokens with stride 64.
+
+Training uses AdamW or Adafactor, linear/cosine scheduling, warmup, clipping and checkpoint selection on development. Recent optimized local runs use fused AdamW, BF16 and effective batch 16. Historical batch migrations used verified checkpoint copies. The compact CLI resumes only with the same batch, accumulation, optimizer hyperparameters, scheduler and epoch budget; it does not migrate batch geometry. Per-document mean token loss preserves the original batch-1 weighting when the physical batch increases. Evaluation remains batch 1 for comparability. Windows data-loader workers are disabled to avoid the previously observed memory pressure during finalization.
+
+GLiNER multi-v2.1 and GLiNER-x-large were trained with LoRA on the encoder and a trainable NER head. Their saved final models are already merged; do not apply LoRA again when reloading them. These results are **not zero-shot**. GLiNER exports contain scored candidate spans rather than fabricated BIO probabilities.
+
+The 50k local physical-batch benchmarks improved throughput substantially for ModernLiBERTa and LiBERTa-v2. Short benchmark updates were discarded; actual training resumed from verified checkpoints. Benchmark throughput and sustained training throughput are different measurements. Peak GPU utilization is not a guarantee of continuous utilization.
+
+## Commands
+
+Run commands from A4. Use a new run name for a new configuration. The following commands do not submit to Kaggle automatically.
+
+```powershell
+# Encode/train with the existing 50k data. A cached pretrained path can replace the model ID.
+python models/a4_experiments.py encoder train --output artifacts/expanded_50k_from_24k --raw-data D:/A3/A3/data --model FacebookAI/xlm-roberta-large --name xlmr_large_new --epochs 3 --batch-size 1 --accumulation 16 --optimizer adamw_torch_fused --scheduler cosine
+
+# Benchmark a disposable model instance; all benchmark updates are discarded.
+python models/a4_experiments.py benchmark --output artifacts/expanded_50k_from_24k --model FacebookAI/xlm-roberta-large
+
+# Resume with the original geometry and recipe. Trainer checkpoint retention still applies.
+python models/a4_experiments.py encoder train --output artifacts/expanded_50k_from_24k --name xlmr_large_adamw_cosine_50k --model FacebookAI/xlm-roberta-large --resume artifacts/expanded_50k_from_24k/runs/xlmr_large_adamw_cosine_50k/checkpoints/checkpoint-404 --batch-size 1 --accumulation 16 --scheduler cosine
+
+# GLiNER LoRA, using the original 24k prepared split and recorded cached assets.
+python models/a4_experiments.py gliner --output artifacts/gliner_training --model knowledgator/gliner-x-large --name gliner_xlarge_new --batch-size 4 --accumulation 4
+
+# Generate verified local/test exports; the submission command copies the CSV to predictions/submissions/<phase>/.
+python models/a4_experiments.py encoder submission --output artifacts/expanded_50k_from_24k --raw-data D:/A3/A3/data --name modern_liberta_50k_expanded_local --batch-size 1
+
+# Explicit single-model upload; this requires Kaggle credentials and consumes an entry.
+python models/a4_experiments.py submit --output artifacts/expanded_50k_from_24k --raw-data D:/A3/A3/data --name modern_liberta_50k_expanded_local --allow-upload
+
+# CPU verification and updated local/Public analysis; no new Kaggle submissions.
+python models/a4_experiments.py verify-exports
+python models/a4_experiments.py metrics
+```
+
+`export --output <phase> --name <run>` creates predictions for a completed encoder or GLiNER run. Existing verified exports cannot be overwritten. `encoder submission` is an alias for this full export. The submit command checks IDs, schema, file hash and prior receipt before uploading. Reusing an existing name with changed predictions is rejected. A `STOP_AND_SAVE` file in a running encoder's run directory requests a checkpoint and clean pause at an optimizer boundary.
+
+For a sequential queue, create a JSON array of objects with an `args` list, then run `python models/a4_experiments.py queue --manifest path/to/jobs.json`. Each child is a separate process so its RAM and GPU allocations are released at exit. The queue accepts only encoder/GLiNER training and batch benchmarks.
+
+## Verified Public results
+
+Development/calibration values below use each run's calibration-selected decoder. They are not the fixed-threshold epoch scores. Paired XLM-R has 12k paired examples, not 12k original source sentences.
+
+| Run | Training examples | Development F1 | Calibration F1 | Kaggle Public F1 |
+|---|---:|---:|---:|---:|
+| `gliner_xlarge_lora_24k` | 24,000 | 0.80751 | 0.81683 | **0.64962** |
+| `modern_liberta_adamw_linear_24k` | 24,000 | 0.85791 | 0.85521 | **0.64253** |
+| `xlmr_large_adamw_cosine_24k` | 24,000 | 0.85128 | 0.86291 | **0.63540** |
+| `xlmr_adamw_cosine` | 24,000 | 0.85015 | 0.86286 | **0.62790** |
+| `modern_liberta_50k_expanded_local` | 50,000 | 0.87529 | 0.88010 | **0.62709** |
+| `xlmr_adamw_linear` | 24,000 | 0.87254 | 0.87424 | **0.62008** |
+| `liberta_v2_adamw_linear_24k` | 24,000 | 0.87759 | 0.87067 | **0.61828** |
+| `liberta_v2_adamw_linear_50k` | 50,000 | 0.87658 | 0.87208 | **0.60843** |
+| `mmbert_base_24k` | 24,000 | 0.86553 | 0.86582 | **0.60322** |
+| `gliner_multi_lora_24k` | 24,000 | 0.73746 | 0.75770 | **0.60237** |
+| `xlmr_paired_baseline` | 12,000 | 0.87485 | 0.87105 | **0.60148** |
+| `xlmr_ua_only` | 24,000 | 0.87805 | 0.86792 | **0.59216** |
+| `xlmr_ua93_ru07` | 24,000 | 0.88285 | 0.87634 | **0.57784** |
+
+The best submitted single model remains **GLiNER-x-large + LoRA, 24k: 0.64962**. Its threshold is 0.6 with greedy non-overlapping span selection. The all-empty CSV scored 0.00000; this does not imply every test text contains a location.
+
+The fresh optimized XLM-R-large 50k run also completed; it is not automatically assigned a Public score:
+
+- Development F1: **0.85614**.
+- Calibration F1: **0.86028**.
+- Decoder: {'threshold': 0.9, 'algorithm': 'merge_adjacent'}.
+- Kaggle: **not submitted**.
+
+ModernLiBERTa 24k peaked at epoch 2 (fixed-threshold F1 0.84015), then declined. Its 50k run improved from 0.81514 to 0.86035 to 0.86261; final evaluation loss increased while F1 barely improved. LiBERTa-v2 50k peaked at epoch 1 (0.86970), with epoch 3 almost tied (0.86965). These are signs to inspect overfitting and calibration, not reasons to keep adding epochs.
+
+## Leaderboard correlation: limitations
+
+The current analysis covers **13** receipt-verified single-model submissions and **106** candidate local metrics, including the latest GLiNER multi result. The earlier 12-model report is superseded. Its inverse-UA-recall finding weakened after the next submission: inverse rank correlation is now **0.687**, with correct ordering in **63/78** pairs.
+
+
+No dependable local surrogate for Public improvement has been established. In particular, maximizing inverse recall would prefer the all-empty predictor, which scores zero. Related experiments, retrospective metric selection and small language slices prevent interpreting exploratory coefficients as a guarantee. The compact `metrics` command verifies receipts and computes Pearson/Spearman for ten standard local metrics; the historical 106-candidate search is retained as data rather than active code. Current conclusions and full statistics live in `artifacts/analysis/leaderboard_metric_audit_all/`; graphs are in `figures/analysis/`.
+
+Use a frozen independently annotated target-domain validation set for future model selection. Do not tune on Kaggle labels or repeatedly use the reserved audit. A lower local F1 is not a recommendation to submit a model.
+
+## Ensemble handover
+
+`predictions/ensemble/` retains all 16 verified exports. `shared/` contains identical development/calibration texts and labels and the 477 test texts. Each model contains `development.jsonl`, `calibration.jsonl`, `test.jsonl`, `submission.csv`, `decoder.json`, `config.json`, `metadata.json` and `result.json`.
+
+- Encoder token rows contain probabilities in `[O,B-LOC,I-LOC]` order after overlap averaging.
+- GLiNER rows contain `candidate_spans` with confidence (export floor 0.05), plus final `spans`.
+- Spans use `[start,end)` character indices into the exact shared text; text hashes detect mismatches.
+- Public scores in exported metadata have been updated only where a verified receipt exists.
+- No audit labels, credentials or model weights are included in prediction delivery archives.
+
+Run `verify-exports` to reproduce normalized and exact-span local metrics from these exports. `predictions/ensemble_predictions.zip` is the single refreshed delivery archive.
+
+## Cleanup and provenance
+
+The exact proposed and resolved deletion lists are in `artifacts/reorganization/cleanup_plan.json` and `resolved_cleanup_plan.json`. Applied changes and recovered space are recorded in `cleanup_receipt.json`. Removed items are obsolete standalone scripts, duplicate root archives, disposable smoke runs and regenerable Python/Arrow caches. All full-run model weights, optimizer/scheduler/RNG checkpoints, prepared JSONL datasets, original split manifests, metric histories and submitted CSV/receipt pairs are preserved.
+
+Historical recorded absolute paths in receipts/configs remain as provenance; `path_relocations.json` and the CLI resolver map them to the current layout. The original source/documentation snapshots are structured JSON artifacts, not extra active entry points. Existing EDA and adversarial notebooks remain intact.
+
+AI assistance was used for implementation, experiments, debugging and documentation. Reported results are supported by saved histories and Kaggle receipts; incomplete Colab experiments are not counted as completed models.
+
+The compact refactor is checked by 12 regression/integration tests, including a real Trainer weight update, saved-model inference and cached GLiNER score reproduction. All 16 existing exports also pass independent offset/probability/metric checks. Verification receipts are in `artifacts/reorganization/compact_regression.json` and `compact_exports_verification.json`.
